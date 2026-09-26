@@ -1,0 +1,3 @@
+.nav-link:active {
+  transform: scale(0.95);          /* Slight native shrink effect */
+}

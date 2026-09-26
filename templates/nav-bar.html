@@ -1,0 +1,24 @@
+<div class="navbar navbar-expand-lg navbar-light w-100" role="navigation">
+    <div class="container-fluid">
+        <header class="w-100 d-flex flex-wrap py-3 mb-4 border-bottom"><a href="/"
+                                                                                           class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+            <svg class="bi me-2" width="40" height="32" aria-hidden="true">
+                <use xlink:href="#bootstrap"></use>
+            </svg>
+            <span class="fs-4">INTEGRAL Home</span> </a>
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse flex-d justify-content-end" id="navbarNavDropdown">
+                <ul class="nav nav-pills justify-content-center mt-3 mt-lg-0">
+                    <li class="nav-item"><a href="{{url_for('home')}}" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="{{url_for('prime')}}" class="nav-link">PRIME</a></li>
+                    <li class="nav-item"><a href="{{url_for('integral_connect')}}" class="nav-link">Integral Connect</a></li>
+                    <li class="nav-item"><a href="{{url_for('nyc_conference')}}" class="nav-link">NYC Conference</a></li>
+                    <li class="nav-item"><a href="{{url_for('sponsorships')}}" class="nav-link">Sponsorships</a></li>
+                    <li class="nav-item"><a href="{{url_for('about_integral')}}" class="nav-link">About INTEGRAL</a></li>
+                </ul>
+            </div>
+        </header>
+    </div>
+</div>
