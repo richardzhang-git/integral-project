@@ -17,8 +17,5 @@ def nyc_conference():
 @app.route("/sponsorships")
 def sponsorships():
     return render_template("sponsorships.html")
-@app.route("/about-integral")
-def about_integral():
-    return render_template("about-integral.html") #undecided whether to keep or not
 if __name__ == "__main__":
     app.run(debug=True)
