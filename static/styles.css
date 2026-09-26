@@ -1,3 +1,9 @@
 .nav-link:active {
-  transform: scale(0.95);          /* Slight native shrink effect */
+  transform: scale(0.95);
+}
+.magenta {
+  color: rgb(120, 5, 65);
+}
+h1 {
+  color: rgb(120, 0, 65);
 }
