@@ -46,9 +46,9 @@
 }
 
 .footer-nav {
-    background-image: url('');
+    background-image: url('footer-design.jpg');
     /* Scales the image to completely cover the footer area */
-    background-size: 100% 100%;
+    background-size: auto 100%;
 
     /* Centers the image horizontally and vertically */
     background-position: center;
