@@ -12,7 +12,7 @@
             <div class="collapse navbar-collapse flex-d justify-content-end" id="navbarNavDropdown">
                 <ul class="nav nav-pills justify-content-center mt-3 mt-lg-0">
                     {% for func, name in pages%}
-                    <li class="nav-item"><a href="{{url_for(func)}}" class="nav-link {% if request.endpoint == func %}active{% endif %}">{{ name }}</a></li>
+                    <li class="nav-item"><a href="{{url_for(func)}}" class="nav-link {% if request.endpoint == func %}active{% endif %} mx-1 btn-border">{{ name }}</a></li>
                     {% endfor %}
                 </ul>
             </div>

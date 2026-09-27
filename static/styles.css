@@ -1,24 +1,46 @@
+:root {
+    --magenta: rgb(120, 5, 65);
+    --purple1: rgb(150, 90, 115);
+    --purple2: rgb(110, 20, 65);
+    --lavender: rgb(200, 200, 225);
+    --light-grey: rgb(215, 215, 215);
+    --light-blue: rgb(215, 225, 235);
+}
+
 .nav-link:active {
   transform: scale(0.95);
 }
 .magenta {
-  color: rgb(120, 5, 65);
-}
-h1 {
-  color: rgb(120, 0, 65);
+  color: var(--magenta);
 }
 .purple1 {
-  color: rgb(150, 90, 115);
-}
-.lavender {
-  color: rgb(200, 200, 225);
-}
-.light-grey {
-  color: rgb(215, 215, 215);
-}
-.light-blue {
-  color: rgb(215, 225, 235);
+  color: var(--purple1);
 }
 .purple2 {
-  color: rgb(110, 20, 65);
+  color: var(--purple2);
+}
+.lavender {
+  color: var(--lavender);
+}
+.light-grey {
+  color: var(--light-grey);
+}
+.light-blue {
+  color: var(--light-blue);
+}
+
+.nav-link.active {
+    background-color: var(--purple1) !important;
+}
+
+.nav-link:not(.active) {
+    color: var(--purple1) !important;
+}
+
+.btn-border {
+    border: solid 1px var(--purple2);
+}
+
+.filter-purple{
+    filter: brightness(0) saturate(100%) invert(11%) sepia(85%) saturate(3475%) hue-rotate(317deg) brightness(81%) contrast(93%);
 }

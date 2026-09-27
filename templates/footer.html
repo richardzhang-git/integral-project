@@ -1,23 +1,26 @@
 <nav class="navbar navbar-expand-lg navbar-light w-100 bg-body-tertiary">
     <div class="container-fluid">
-    <footer class="w-100 d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
-        <!--        <p class="col-md-4 mb-0 text-body-secondary">© 2025 Company, Inc</p>-->
-        <a href="{{ url_for('home') }}"
-           class="col-md-2 d-flex align-items-left justify-content-left mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
-           aria-label="Bootstrap">
-            <!--        <svg class="bi me-2" width="40" height="32" aria-hidden="true">-->
-            <!--            <use xlink:href="#bootstrap"></use>-->
-            <!--        </svg>-->
-            <img src="static/footer-logo.png" class="bi me-2" height="50">
-        </a>
-        <ul class="nav col-md-7 justify-content-end pt-3">
-            {% for func, name in pages %}
-            <li class="nav-item"><a href="{{ url_for(func) }}" class="nav-link px-2 text-body-secondary">{{ name }}</a></li>
-            {% endfor %}
-            <li class="nav-item">
-                <a href="mailto:info@issai.ca" class="nav-link text-body-secondary px-2">Contact Us <img src="static/email.svg" class="bi mb-1" height="24" aria-hidden="true"></a></li>
-        </ul>
-    </footer>
+        <footer class="w-100 d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+            <!--        <p class="col-md-4 mb-0 text-body-secondary">© 2025 Company, Inc</p>-->
+            <a href="{{ url_for('home') }}"
+               class="col-md-2 d-flex align-items-left justify-content-left mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+               aria-label="Bootstrap">
+                <!--        <svg class="bi me-2" width="40" height="32" aria-hidden="true">-->
+                <!--            <use xlink:href="#bootstrap"></use>-->
+                <!--        </svg>-->
+                <img src="static/footer-logo.png" class="bi me-2" height="50">
+            </a>
+            <ul class="nav col-md-7 justify-content-end pt-3">
+                {% for func, name in pages %}
+                <li class="nav-item"><a href="{{ url_for(func) }}" class="nav-link px-2 text-body-secondary">{{ name
+                    }}</a></li>
+                {% endfor %}
+                <li class="nav-item">
+                    <a href="mailto:info@issai.ca" class="nav-link text-body-secondary px-2">Contact Us <img
+                            src="static/email.svg" class="bi mb-1 filter-purple" height="24" aria-hidden="true"></a>
+                </li>
+            </ul>
+        </footer>
     </div>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
