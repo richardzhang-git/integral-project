@@ -41,6 +41,24 @@
     border: solid 1px var(--purple2);
 }
 
-.filter-purple{
+.filter-purple {
     filter: brightness(0) saturate(100%) invert(11%) sepia(85%) saturate(3475%) hue-rotate(317deg) brightness(81%) contrast(93%);
+}
+
+.footer-nav {
+    background-image: url('');
+    /* Scales the image to completely cover the footer area */
+    background-size: 100% 100%;
+
+    /* Centers the image horizontally and vertically */
+    background-position: center;
+
+    /* Prevents the image from repeating if the footer is larger than the image */
+    background-repeat: no-repeat;
+
+    /* Optional: Ensures the footer has enough height to display the image */
+    padding: 60px 0;
+
+    /* Optional: Fallback background color if the image fails to load */
+    background-color: red;
 }
