@@ -47,18 +47,30 @@
 
 .footer-nav {
     background-image: url('footer-design.jpg');
-    /* Scales the image to completely cover the footer area */
     background-size: auto 100%;
 
-    /* Centers the image horizontally and vertically */
     background-position: center;
 
-    /* Prevents the image from repeating if the footer is larger than the image */
     background-repeat: no-repeat;
 
-    /* Optional: Ensures the footer has enough height to display the image */
     padding: 60px 0;
 
-    /* Optional: Fallback background color if the image fails to load */
     background-color: red;
 }
+.hero-section {
+      background-image: url('nyc-group.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      height: 100vh;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
