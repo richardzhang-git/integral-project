@@ -10,7 +10,7 @@
                 <!--        </svg>-->
                 <img src="static/footer-logo.png" class="bi me-2" height="50">
             </a>
-            <ul class="nav col-md-7 justify-content-end pt-3">
+            <ul class="nav nav-pills col-md-7 justify-content-end pt-3">
                 {% for func, name in pages %}
                 <li class="nav-item"><a href="{{ url_for(func) }}" class="nav-link px-2 text-body-secondary">{{ name
                     }}</a></li>
