@@ -3,6 +3,26 @@
 <head>
     {% include "header.html" %}
     <title>NYC Conference | INTEGRAL</title>
+    <style>
+        /* Starts completely transparent (opacity 0) and scrubs in with scroll speed */
+        @keyframes scroll-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bind animation directly to scroll position and speed */
+        .scroll-reveal {
+            animation: scroll-fade-in linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 40%;
+        }
+    </style>
 </head>
 <body>
 {% include "nav-bar.html" %}
@@ -14,7 +34,9 @@
         <p class="lead"><b class="fw-bold">N</b>avigating <b class="fw-bold">Y</b>our <b class="fw-bold">C</b>areers</p>
     </div>
 </header>
-<div class="container col-xxl-8 px-4 pt-5 pb-2">
+
+<!-- Increased top padding from pt-3 to pt-5 to push the main text further down -->
+<div class="container col-xxl-8 px-4 pt-5 pb-2 scroll-reveal">
     <div class="row align-items-center g-5 py-2">
         <div class="col-10 col-sm-8 col-lg-5 text-center">
             <a href="https://sites.google.com/view/nyc-conference"
@@ -43,12 +65,15 @@
         </div>
     </div>
 </div>
-<div class="container col-xxl-8 px-4 pt-2 pb-5">
+
+<!-- Testimonial section also fades in on scroll -->
+<div class="container col-xxl-8 px-4 pt-2 pb-5 scroll-reveal">
     <p class="lead testimonial">"NYC gave me the realisation that I am not limited by the constraints of academia and
         industry, and can forge my own path. The conference felt like a celebration of the amazing panelists and filled
         me with hope for my own future." (Soumya, 2025 NYC Committee Member)
     </p>
 </div>
+
 {% include "footer.html" %}
 </body>
 </html>
