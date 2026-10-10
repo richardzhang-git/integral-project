@@ -3,201 +3,247 @@
 <head>
     {% include "header.html" %}
     <title>Sponsorships</title>
+    <!-- Import Quicksand Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        body, h1, h2, h3, h4, h5, h6, .pricing-card-title, table {
+            font-family: 'Quicksand', sans-serif !important;
+        }
+        .section-header-row {
+            background-color: #bfa3b0 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+    </style>
 </head>
 <body>
 {% include "nav-bar.html" %}
-<div class="container py-3">
+<div class="container py-4">
     <header>
-        <div class="d-flex flex-column flex-md-row align-items-center pb-3 mb-4 border-bottom"><a href="/"
-                                                                                                  class="d-flex align-items-center link-body-emphasis text-decoration-none">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" class="me-2" viewBox="0 0 118 94" role="img">
-                <title>Bootstrap</title>
-                <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M24.509 0c-6.733 0-11.715 5.893-11.492 12.284.214 6.14-.064 14.092-2.066 20.577C8.943 39.365 5.547 43.485 0 44.014v5.972c5.547.529 8.943 4.649 10.951 11.153 2.002 6.485 2.28 14.437 2.066 20.577C12.794 88.106 17.776 94 24.51 94H93.5c6.733 0 11.714-5.893 11.491-12.284-.214-6.14.064-14.092 2.066-20.577 2.009-6.504 5.396-10.624 10.943-11.153v-5.972c-5.547-.529-8.934-4.649-10.943-11.153-2.002-6.484-2.28-14.437-2.066-20.577C105.214 5.894 100.233 0 93.5 0H24.508zM80 57.863C80 66.663 73.436 72 62.543 72H44a2 2 0 01-2-2V24a2 2 0 012-2h18.437c9.083 0 15.044 4.92 15.044 12.474 0 5.302-4.01 10.049-9.119 10.88v.277C75.317 46.394 80 51.21 80 57.863zM60.521 28.34H49.948v14.934h8.905c6.884 0 10.68-2.772 10.68-7.727 0-4.643-3.264-7.207-9.012-7.207zM49.948 49.2v16.458H60.91c7.167 0 10.964-2.876 10.964-8.281 0-5.406-3.903-8.178-11.425-8.178H49.948z"
-                      fill="currentColor"></path>
-            </svg>
-            <span class="fs-4">Pricing example</span> </a>
-            <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto"><a
-                    class="me-3 py-2 link-body-emphasis text-decoration-none" href="#">Features</a> <a
-                    class="me-3 py-2 link-body-emphasis text-decoration-none" href="#">Enterprise</a> <a
-                    class="me-3 py-2 link-body-emphasis text-decoration-none" href="#">Support</a> <a
-                    class="py-2 link-body-emphasis text-decoration-none" href="#">Sponsors</a></nav>
+        <div class="sponsors p-3 pb-md-5 mx-auto text-center">
+            <h1 class="display-4 fw-normal" style="color: #6B123A;">Sponsorships</h1>
         </div>
-        <div class="sponsors p-3 pb-md-4 mx-auto text-center"><h1 class="display-4 fw-normal text-body-emphasis">
-            Sponsors</h1>
     </header>
     <main>
-        <div class="row row-cols-1 row-cols-md-4 mb-3 text-center">
+        <!-- Cards reordered to Platinum -> Bronze with g-4 spacing -->
+        <div class="row row-cols-1 row-cols-md-4 g-4 mb-5 text-center">
+            <!-- Platinum Tier -->
             <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm">
-                    <div class="card-header py-3"><h4 class="my-0 fw-normal">Bronze</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title">$1000<small
-                            class="text-body-secondary fw-light"></small></h1>
-                        <ul class="list-unstyled mt-3 mb-4">
-                            <li>10 users included</li>
-                            <li>2 GB of storage</li>
-                            <li>Email support</li>
-                            <li>Help center access</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm">
-                    <div class="card-header py-3"><h4 class="my-0 fw-normal">Silver</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title">$3000<small
-                            class="text-body-secondary fw-light"></small></h1>
-                        <ul class="list-unstyled mt-3 mb-4">
-                            <li>20 users included</li>
-                            <li>10 GB of storage</li>
-                            <li>Priority email support</li>
-                            <li>Help center access</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm">
-                    <div class="card-header py-3"><h4 class="my-0 fw-normal">Gold</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title">$6000<small
-                            class="text-body-secondary fw-light"></small></h1>
-                        <ul class="list-unstyled mt-3 mb-4">
-                            <li>20 users included</li>
-                            <li>10 GB of storage</li>
-                            <li>Priority email support</li>
-                            <li>Help center access</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm border-primary">
-                    <div class="card-header py-3 text-bg-primary border-primary"><h4 class="my-0 fw-normal">
+                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #e6e6e6;">
+                    <div class="card-header py-3" style="background-color: #cccccc;"><h4 class="my-0 fw-normal" style="color: #222222;">
                         Platinum</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title">$12000<small
+                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #222222;">$12000<small
                             class="text-body-secondary fw-light"></small></h1>
-                        <ul class="list-unstyled mt-3 mb-4">
-                            <li>30 users included</li>
-                            <li>15 GB of storage</li>
-                            <li>Phone and email support</li>
-                            <li>Help center access</li>
-                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Gold Tier -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #e6d19c;">
+                    <div class="card-header py-3" style="background-color: #d8be7c;"><h4 class="my-0 fw-normal" style="color: #4a3400;">Gold</h4></div>
+                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #4a3400;">$6000<small
+                            class="text-body-secondary fw-light"></small></h1>
+                    </div>
+                </div>
+            </div>
+            <!-- Silver Tier -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #cfd3d4;">
+                    <div class="card-header py-3" style="background-color: #aeb3b5;"><h4 class="my-0 fw-normal" style="color: #2c3134;">Silver</h4></div>
+                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #2c3134;">$3000<small
+                            class="text-body-secondary fw-light"></small></h1>
+                    </div>
+                </div>
+            </div>
+            <!-- Bronze Tier -->
+            <div class="col">
+                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #d1ab93;">
+                    <div class="card-header py-3" style="background-color: #b88a70;"><h4 class="my-0 fw-normal" style="color: #4a2412;">Bronze</h4></div>
+                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #4a2412;">$1000<small
+                            class="text-body-secondary fw-light"></small></h1>
                     </div>
                 </div>
             </div>
         </div>
-        <h2 class="display-6 text-center mb-4">Compare plans</h2>
+
+        <h2 class="display-6 text-center mb-4">Comparing Sponsors</h2>
         <div class="table-responsive">
-            <table class="table text-center">
+            <table class="table text-center align-middle">
                 <thead>
                 <tr>
-                    <th style="width: 34%;"></th>
-                    <th style="width: 22%;">Free</th>
-                    <th style="width: 22%;">Pro</th>
-                    <th style="width: 22%;">Enterprise</th>
+                    <th style="width: 40%;"></th>
+                    <th style="width: 15%;">Platinum</th>
+                    <th style="width: 15%;">Gold</th>
+                    <th style="width: 15%;">Silver</th>
+                    <th style="width: 15%;">Bronze</th>
                 </tr>
                 </thead>
                 <tbody>
+                <!-- PRIME Section Header -->
                 <tr>
-                    <th scope="row" class="text-start">Public</th>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                    <td colspan="5" class="text-start px-3 py-2 section-header-row">
+                        Peer-led Research, Inquiry, and Mentorship for Excellence (PRIME)
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row" class="text-start">Private</th>
-                    <td></td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
+                    <th scope="row" class="text-start"># of PRIME students supported</th>
+                    <td>12</td>
+                    <td>6</td>
+                    <td>3</td>
+                    <td>1</td>
                 </tr>
-                </tbody>
-                <tbody>
                 <tr>
-                    <th scope="row" class="text-start">Permissions</th>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                    <th scope="row" class="text-start"># of named research projects supported</th>
+                    <td>4</td>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- IC Social Section Header -->
+                <tr>
+                    <td colspan="5" class="text-start px-3 py-2 section-header-row">
+                        Integral Connect (IC) Social
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row" class="text-start">Sharing</th>
-                    <td></td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
-                    </td>
-                    <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                    <th scope="row" class="text-start"># of IC students supported</th>
+                    <td>200</td>
+                    <td>100</td>
+                    <td>50</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start"># of event invitations</th>
+                    <td>2</td>
+                    <td>1</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- NYC Conference Section Header -->
+                <tr>
+                    <td colspan="5" class="text-start px-3 py-2 section-header-row">
+                        Navigating Your Career (NYC) Conference *
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row" class="text-start">Unlimited members</th>
-                    <td></td>
+                    <th scope="row" class="text-start">Join resume review workshop</th>
                     <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
                     </td>
                     <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row" class="text-start">Extra security</th>
-                    <td></td>
-                    <td></td>
+                    <th scope="row" class="text-start">Career fair booth</th>
                     <td>
-                        <svg class="bi" width="24" height="24" role="img" aria-label="Included">
-                            <use xlink:href="#check"></use>
-                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
                     </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Access to the NYC resume booklet</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Participate in panels</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Host a customised workshop</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Conduct mock interviews</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+
+                <!-- Promotional Opportunities Section Header -->
+                <tr>
+                    <td colspan="5" class="text-start px-3 py-2 section-header-row">
+                        Promotional Opportunities
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Logo on all supported events</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Custom social media recognition</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <th scope="row" class="text-start">Branded promotional materials</th>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>
+                    </td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </main>
-    <footer class="pt-4 my-md-5 pt-md-5 border-top">
-        <div class="row">
-                </ul>
-            </div>
-        </div>
-    </footer>
 </div>
 {% include "footer.html" %}
 </body>
