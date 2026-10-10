@@ -52,9 +52,9 @@
 
 .footer-nav {
     background-image: url('footer-design.jpg');
-    background-size: auto 100%;
+    background-size: auto cover;
 
-    background-position: center;
+    background-position: center bottom;
 
     background-repeat: no-repeat;
 
