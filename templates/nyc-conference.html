@@ -6,7 +6,50 @@
 </head>
 <body>
 {% include "nav-bar.html" %}
-
+<header class="hero-section d-flex align-items-center justify-content-center text-center text-white"
+        style="background-image: url(static/nyc-finance-panel.jpg);">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1">
+        <h1 class="display-1 fw-bold">NYC Conference</h1>
+        <p class="lead"><b class="fw-bold">N</b>avigating <b class="fw-bold">Y</b>our <b class="fw-bold">C</b>areers</p>
+    </div>
+</header>
+<div class="container col-xxl-8 px-4 py-5">
+    <div class="row flex-lg-row-reverse align-items-center g-5 py-4">
+        <!-- Main Text Column -->
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold lh-1 mb-3">
+                <a href="https://sites.google.com/view/nyc-conference"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="magenta text-decoration-none">
+                    NYC Conference
+                </a>
+            </h1>
+            <p class="lead">This conference is intended for undergraduate and graduate students in STEM fields. Held on
+                October 3, 2026, from 9 am to 4 pm at the University of Waterloo, the second annual conference will
+                include a keynote speaker, an AI workshop, and panels spanning various fields within academia and
+                industry.
+            </p>
+            <!-- Moved Sponsor Benefits here for a cleaner vertical flow -->
+            <p class="lead mt-4 pt-2 border-top">
+                <b class="fw-bold magenta">Sponsor Benefits:</b> Enhance recruitment efforts and brand
+                visibility through career fair participation while facilitating student exploration of diverse career
+                pathways.
+            </p>
+        </div>
+        <!-- Logo Column -->
+        <div class="col-10 col-sm-8 col-lg-5 text-center">
+            <img src="static/NYC-Logo.png" alt="NYC Conference Logo" class="img-fluid" style="max-height: 280px;">
+        </div>
+    </div>
+</div>
+<div class="container col-xxl-8 px-4 py-4">
+    <p class="lead testimonial">"NYC gave me the realisation that I am not limited by the constraints of academia and
+        industry, and can forge my own path. The conference felt like a celebration of the amazing panelists and filled
+        me with hope for my own future." (Soumya, 2025 NYC Committee Member)
+    </p>
+</div>
 {% include "footer.html" %}
 </body>
 </html>
