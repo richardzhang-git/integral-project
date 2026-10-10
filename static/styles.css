@@ -10,6 +10,11 @@
 .nav-link:active {
   transform: scale(0.95);
 }
+
+.nav-link:hover {
+  background: rgb(235, 236, 237);
+}
+
 .magenta {
   color: var(--magenta);
 }
@@ -33,12 +38,12 @@
     background-color: var(--purple1) !important;
 }
 
-.nav-link:not(.active) {
-    color: var(--purple1) !important;
+.nav-link.active:hover {
+  background: rgb(135, 75, 100) !important;
 }
 
-.btn-border {
-    border: solid 1px var(--purple2);
+.nav-link:not(.active) {
+    color: var(--purple1) !important;
 }
 
 .filter-purple {
