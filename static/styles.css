@@ -7,6 +7,10 @@
     --light-blue: rgb(215, 225, 235);
 }
 
+html, body {
+    overflow-x: clip;
+}
+
 .nav-link:active {
   transform: scale(0.95);
 }
@@ -91,4 +95,31 @@
 .table .borderless-row > th {
     border-top: 0 !important;
     border-bottom: 0 !important;
+}
+
+@keyframes scroll-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scroll-reveal {
+    /* Tied directly to scroll timeline position */
+    animation: scroll-fade-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+
+/* Strips the scroll timeline connection, fixing the element at 100% keyframe */
+.scroll-reveal.animation-locked {
+    animation-timeline: none !important;
+    animation-range: none !important;
+    animation-processor: none !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
 }

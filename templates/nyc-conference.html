@@ -3,26 +3,6 @@
 <head>
     {% include "header.html" %}
     <title>NYC Conference | INTEGRAL</title>
-    <style>
-        /* Starts completely transparent (opacity 0) and scrubs in with scroll speed */
-        @keyframes scroll-fade-in {
-            from {
-                opacity: 0;
-                transform: translateY(35px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Bind animation directly to scroll position and speed */
-        .scroll-reveal {
-            animation: scroll-fade-in linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 40%;
-        }
-    </style>
 </head>
 <body>
 {% include "nav-bar.html" %}
@@ -36,42 +16,59 @@
 </header>
 
 <!-- Increased top padding from pt-3 to pt-5 to push the main text further down -->
-<div class="container col-xxl-8 px-4 pt-5 pb-2 scroll-reveal">
-    <div class="row align-items-center g-5 py-2">
-        <div class="col-10 col-sm-8 col-lg-5 text-center">
-            <a href="https://sites.google.com/view/nyc-conference"
-               target="_blank"
-               rel="noopener noreferrer">
-                <img src="static/NYC-Logo.png" alt="NYC Conference Logo" class="img-fluid" style="max-height: 280px;">
-            </a>
-        </div>
-        <div class="col-lg-7">
-            <h1 class="display-5 fw-bold lh-1 mb-3 magenta">
-                NYC Conference
-            </h1>
-            <p class="lead m-0">This conference is intended for undergraduate and graduate students in STEM fields. Held
-                on
-                October 3, 2026, from 9 am to 4 pm at the University of Waterloo, the second annual conference will
-                include a keynote speaker, an AI workshop, and panels spanning various fields within academia and
-                industry.
-            </p>
-            <p class="lead"><a href="https://sites.google.com/view/nyc-conference" target="_blank"
-                               rel="noopener noreferrer">Learn more here.</a></p>
-            <p class="lead mt-4 pt-2 border-top">
-                <b class="fw-bold magenta">Sponsor Benefits:</b> Enhance recruitment efforts and brand
-                visibility through career fair participation while facilitating student exploration of diverse career
-                pathways.
-            </p>
+<div class="row">
+    <div class="container px-4 pt-5 pb-2">
+        <div class="row justify-content-center">
+            <div class="col-xxl-8 scroll-reveal">
+                <div class="row align-items-center g-5 py-2">
+                    <div class="col-10 col-sm-8 col-lg-5 text-center">
+                        <a href="https://sites.google.com/view/nyc-conference"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <img src="static/NYC-Logo.png" alt="NYC Conference Logo" class="img-fluid"
+                                 style="max-height: 280px;">
+                        </a>
+                    </div>
+                    <div class="col-lg-7">
+                        <h1 class="display-5 fw-bold lh-1 mb-3 magenta">
+                            NYC Conference
+                        </h1>
+                        <p class="lead m-0">This conference is intended for undergraduate and graduate students in STEM
+                            fields. Held
+                            on
+                            October 3, 2026, from 9 am to 4 pm at the University of Waterloo, the second annual
+                            conference will
+                            include a keynote speaker, an AI workshop, and panels spanning various fields within
+                            academia and
+                            industry.
+                        </p>
+                        <p class="lead"><a href="https://sites.google.com/view/nyc-conference" target="_blank"
+                                           rel="noopener noreferrer">Learn more here.</a></p>
+                        <p class="lead mt-4 pt-2 border-top">
+                            <b class="fw-bold magenta">Sponsor Benefits:</b> Enhance recruitment efforts and brand
+                            visibility through career fair participation while facilitating student exploration of
+                            diverse career
+                            pathways.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Testimonial section also fades in on scroll -->
-<div class="container col-xxl-8 px-4 pt-2 pb-5 scroll-reveal">
-    <p class="lead testimonial">"NYC gave me the realisation that I am not limited by the constraints of academia and
-        industry, and can forge my own path. The conference felt like a celebration of the amazing panelists and filled
-        me with hope for my own future." (Soumya, 2025 NYC Committee Member)
-    </p>
+    <!-- Testimonial section also fades in on scroll -->
+    <div class="container px-4 pt-2 pb-5">
+        <div class="row justify-content-center">
+            <div class="col-xxl-8 scroll-reveal">
+                <p class="lead testimonial">"NYC gave me the realisation that I am not limited by the constraints of
+                    academia and
+                    industry, and can forge my own path. The conference felt like a celebration of the amazing panelists
+                    and filled
+                    me with hope for my own future." (Soumya, 2025 NYC Committee Member)
+                </p>
+            </div>
+        </div>
+    </div>
 </div>
 
 {% include "footer.html" %}
