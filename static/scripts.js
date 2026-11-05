@@ -15,21 +15,23 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!banner || !titleEl) return;
 
     let activeIndex = -1;
+    let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
     function updateSingleTraitOnScroll() {
+        const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const isScrollingDown = currentScrollTop > lastScrollTop;
+        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+
         const rect = banner.getBoundingClientRect();
         const windowHeight = window.innerHeight;
 
-        // Total scrollable distance of the runway (350vh minus 1 viewport height)
         const totalDistance = rect.height - windowHeight;
         if (totalDistance <= 0) return;
 
-        // How far the user has scrolled into the banner runway
         const scrolled = -rect.top;
         let progress = scrolled / totalDistance;
         progress = Math.max(0, Math.min(1, progress));
 
-        // Maps progress strictly across the 4 items
         const index = Math.min(
             Math.floor(progress * traits.length),
             traits.length - 1
@@ -38,21 +40,23 @@ document.addEventListener('DOMContentLoaded', function () {
         if (index !== activeIndex) {
             activeIndex = index;
 
-            // Trigger side-slide fade out animation
-            cardEl.classList.add('slide-out');
+            // Choose exit class based on scroll direction
+            const slideOutClass = isScrollingDown ? 'slide-out-up' : 'slide-out-down';
+            // Choose entry class based on scroll direction
+            const slideInClass = isScrollingDown ? 'slide-in-from-bottom' : 'slide-in-from-top';
+
+            cardEl.classList.add(slideOutClass);
 
             setTimeout(() => {
-                // Update text content
                 badgeEl.textContent = traits[activeIndex].badge;
                 titleEl.textContent = traits[activeIndex].title;
                 descEl.textContent = traits[activeIndex].desc;
 
-                // Slide in from the opposite side
-                cardEl.classList.remove('slide-out');
-                cardEl.classList.add('slide-in');
+                cardEl.classList.remove(slideOutClass);
+                cardEl.classList.add(slideInClass);
 
                 setTimeout(() => {
-                    cardEl.classList.remove('slide-in');
+                    cardEl.classList.remove(slideInClass);
                 }, 50);
             }, 180);
         }
@@ -70,4 +74,77 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
 
     updateSingleTraitOnScroll();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Feature Matrix Data Payload
+    const matrixData = [
+        {
+            badge: "Active Node: 01",
+            icon: "fa-microchip",
+            title: "Neural Core Sync",
+            desc: "Autonomous load balancing algorithms distribute data compute cycles dynamically across high-availability clusters.",
+            status: "System Operational",
+            metricVal: "99.4%",
+            statNum: "14.2 GB/s"
+        },
+        {
+            badge: "Active Node: 02",
+            icon: "fa-shield-halved",
+            title: "Zero-Trust Shield",
+            desc: "End-to-end hardware-level encryption safeguards telemetry across edge points without performance throttling.",
+            status: "Shield Encrypted",
+            metricVal: "100%",
+            statNum: "0 Violations"
+        },
+        {
+            badge: "Active Node: 03",
+            icon: "fa-bolt",
+            title: "Edge Sync Gateway",
+            desc: "Low-latency regional routing delivers real-time asset hydration to clients worldwide instantly.",
+            status: "Ultra-Low Latency",
+            metricVal: "97.8%",
+            statNum: "1.4 ms Ping"
+        }
+    ];
+
+    const pillBtns = document.querySelectorAll('.matrix-pill-btn');
+    const badgeEl = document.getElementById('matrixBadge');
+    const iconEl = document.getElementById('matrixIcon');
+    const titleEl = document.getElementById('matrixTitle');
+    const descEl = document.getElementById('matrixDesc');
+    const statusEl = document.getElementById('matrixStatus');
+    const metricValEl = document.getElementById('matrixMetricVal');
+    const barEl = document.getElementById('matrixBar');
+    const statNumEl = document.getElementById('matrixStatNum');
+    const mainCard = document.querySelector('.floating-main-card');
+
+    if (pillBtns.length && mainCard) {
+        pillBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', function () {
+                pillBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Smooth fade/slide transition out
+                mainCard.style.opacity = '0';
+                mainCard.style.transform = 'translateY(15px)';
+
+                setTimeout(() => {
+                    const data = matrixData[idx];
+                    badgeEl.textContent = data.badge;
+                    iconEl.className = `fa-solid ${data.icon}`;
+                    titleEl.textContent = data.title;
+                    descEl.textContent = data.desc;
+                    statusEl.textContent = data.status;
+                    metricValEl.textContent = data.metricVal;
+                    barEl.style.width = data.metricVal;
+                    statNumEl.textContent = data.statNum;
+
+                    // Smooth fade/slide transition in
+                    mainCard.style.opacity = '1';
+                    mainCard.style.transform = 'translateY(0)';
+                }, 200);
+            });
+        });
+    }
 });

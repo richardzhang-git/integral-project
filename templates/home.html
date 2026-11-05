@@ -248,76 +248,259 @@
     </div>
 </div>
 
-<div class="row">
-    <div class="container px-4 pt-2">
-        <div class="row justify-content-center">
-            <div class="col-xxl-8 scroll-reveal">
-                <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-                    <div class="col-10 col-sm-8 col-lg-6"><img src="static/integral-image.png"
-                                                               class="d-block mx-lg-auto img-fluid"
-                                                               alt="Bootstrap Themes" width="700" height="500"
-                                                               loading="lazy"></div>
-                    <div class="col-lg-6"><h1 class="display-5 fw-bold lh-1 mb-3 border-bottom magenta">Empowering Every
-                        Student to Succeed</h1>
-                        <p class="lead"><b class="fw-bold magenta">INTEGRAL Student Success and Inclusion</b> is a
-                            cross-university, non-profit organization dedicated to fostering an inclusive culture where
-                            every student feels valued, supported, and inspired to achieve their full potential.</p>
-                    </div>
+<div class="impact-banner py-5 position-relative" data-banner-theme="lavender-tint" id="featureMatrixSection">
+    <!-- Design Layers -->
+    <div class="banner-bg-wrapper">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="banner-bg-img" alt="Background">
+    </div>
+    <div class="banner-fade-mask"></div>
+    <div class="halftone-overlay"></div>
+    <div class="banner-glow"></div>
+
+    <div class="container banner-content py-4 position-relative" style="z-index: 5;">
+        <div class="row align-items-center g-5">
+            <!-- Left Side: Interactive Selector -->
+            <div class="col-lg-5">
+                <span class="banner-badge mb-2">
+                    <i class="fa-solid fa-layer-group"></i> Architecture
+                </span>
+                <h2 class="banner-title mb-3">Adaptive <span class="gradient-text">Engine</span></h2>
+                <p class="banner-subtext mb-4">Click through modules to preview live system telemetry and interactive node routing.</p>
+
+                <!-- Interactive Pill Controls -->
+                <div class="d-flex flex-column gap-2" id="matrixNav">
+                    <button class="matrix-pill-btn active d-flex align-items-center justify-content-between p-3 rounded-4 border-0 text-start" data-feature="0">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pill-icon-box rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-microchip"></i></span>
+                            <div>
+                                <h6 class="mb-0 fw-bold title-text">Neural Core</h6>
+                                <small class="sub-text">Real-time processing</small>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right pill-arrow"></i>
+                    </button>
+
+                    <button class="matrix-pill-btn d-flex align-items-center justify-content-between p-3 rounded-4 border-0 text-start" data-feature="1">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pill-icon-box rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div>
+                                <h6 class="mb-0 fw-bold title-text">Zero-Trust Shield</h6>
+                                <small class="sub-text">Encrypted edge delivery</small>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right pill-arrow"></i>
+                    </button>
+
+                    <button class="matrix-pill-btn d-flex align-items-center justify-content-between p-3 rounded-4 border-0 text-start" data-feature="2">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="pill-icon-box rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-bolt"></i></span>
+                            <div>
+                                <h6 class="mb-0 fw-bold title-text">Edge Sync</h6>
+                                <small class="sub-text">Sub-millisecond latency</small>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right pill-arrow"></i>
+                    </button>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="container px-4 pb-2">
-        <div class="row justify-content-center">
-            <div class="col-xxl-8 scroll-reveal">
-                <div class="row flex-lg-row-reverse align-items-center g-5 pb-5">
-                    <div class="col-lg-6"><h1 class="display-5 fw-bold lh-1 mb-3 border-bottom magenta">Belonging
-                        Through
-                        Responsible AI</h1>
-                        <p class="lead"><b class="fw-bold magenta">Belonging Through Responsible AI</b> is a program led
-                            by
-                            INTEGRAL
-                            to promote academic excellence and strengthen the university community through the
-                            responsible
-                            use of
-                            AI. Through the student-led projects featured in this sponsorship package, the program helps
-                            students
-                            leverage responsible Al to advance their research and expand their professional networks.
-                        </p>
+
+            <!-- Right Side: Layered Floating Display Stage -->
+            <div class="col-lg-7">
+                <div class="floating-stage-wrapper position-relative p-4 p-md-5 rounded-5">
+
+                    <!-- Top Floating Pill Widget -->
+                    <div class="floating-widget top-widget rounded-pill px-3 py-2 d-flex align-items-center gap-2 shadow-lg">
+                        <span class="status-dot green"></span>
+                        <span class="small fw-semibold text-heading" id="matrixStatus">System Operational</span>
                     </div>
-                    <div class="col-12 col-lg-6">
-                        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-2 align-items-center g-3">
-                            <div class="col-3 text-center">
-                                <div class="border rounded-3 p-4 h-50">
-                                    <img src="static/ai-tools.svg" class="img-fluid">
-                                </div>
-                                <p class="mt-2"><b class="fw-bold magenta">Leverage AI Tools</b></p>
+
+                    <!-- Main Floating Display Box -->
+                    <div class="stat-glass-box floating-main-card rounded-5 p-4 p-md-5 shadow-2xl">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <span class="badge rounded-pill px-3 py-2" id="matrixBadge" style="background: var(--badge-bg); color: var(--badge-text);">Active Node: 01</span>
+                            <span class="fs-4 text-heading"><i class="fa-solid fa-sliders" id="matrixIcon"></i></span>
+                        </div>
+                        <h4 class="fw-bold mb-2 font-heading" id="matrixTitle" style="color: var(--text-heading);">Neural Core Sync</h4>
+                        <p class="mb-4" id="matrixDesc" style="color: var(--text-sub);">Autonomous load balancing algorithms distribute data compute cycles dynamic across high-availability clusters.</p>
+
+                        <!-- Simulated Progress Metric Bar -->
+                        <div class="metric-progress-wrapper p-3 rounded-4">
+                            <div class="d-flex justify-content-between mb-2 small fw-bold">
+                                <span style="color: var(--text-sub);">Optimization Level</span>
+                                <span id="matrixMetricVal" style="color: var(--text-heading);">99.4%</span>
                             </div>
-                            <div class="col-3 text-center">
-                                <div class="border rounded-3 p-4 h-50">
-                                    <img src="static/community-building.svg" class="img-fluid">
-                                </div>
-                                <p class="mt-2"><b class="fw-bold magenta">Build Communities</b></p>
-                            </div>
-                            <div class="col-3 text-center">
-                                <div class="border rounded-3 p-4 h-50">
-                                    <img src="static/expand-network.svg" class="img-fluid">
-                                </div>
-                                <p class="mt-2"><b class="fw-bold magenta">Expand Networks</b></p>
-                            </div>
-                            <div class="col-3 text-center">
-                                <div class="border rounded-3 p-4 h-50">
-                                    <img src="static/research.svg" class="img-fluid">
-                                </div>
-                                <p class="mt-2"><b class="fw-bold magenta">Advance Research</b></p>
+                            <div class="progress rounded-pill" style="height: 8px; background: rgba(0,0,0,0.08);">
+                                <div class="progress-bar rounded-pill" id="matrixBar" style="width: 99.4%; background: var(--gradient-primary, linear-gradient(90deg, #6B204B, #9A5B7B)); transition: width 0.5s ease;"></div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Bottom Floating Stat Pill -->
+                    <div class="floating-widget bottom-widget rounded-4 p-3 d-flex align-items-center gap-3 shadow-lg">
+                        <div class="widget-icon rounded-3 p-2 text-center" style="background: rgba(107, 32, 75, 0.1); color: #6B204B;">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <div class="small fw-bold" style="color: var(--text-sub);">Throughput</div>
+                            <div class="fw-extrabold" id="matrixStatNum" style="color: var(--text-heading);">14.2 GB/s</div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<div class="impact-banner py-5" data-banner-theme="deep-plum" id="interactiveCardsSection">
+    <!-- Design Layers -->
+    <div class="banner-bg-wrapper">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="banner-bg-img" alt="Background">
+    </div>
+    <div class="banner-fade-mask"></div>
+    <div class="halftone-overlay"></div>
+    <div class="banner-glow"></div>
+
+    <div class="container banner-content py-4 position-relative" style="z-index: 5;">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+            <span class="banner-badge mb-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Capabilities
+            </span>
+            <h2 class="banner-title mb-3">Engineered for <span class="gradient-text">Impact</span></h2>
+            <p class="banner-subtext">Hover and explore our dynamic platform attributes designed to elevate team performance.</p>
+        </div>
+
+        <!-- 3-Column Floating Interactive Card Grid -->
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="interactive-float-card rounded-5 p-4 h-100 position-relative overflow-hidden d-flex flex-column justify-content-between">
+                    <div class="card-glow-layer"></div>
+                    <div>
+                        <div class="card-icon-badge rounded-4 d-inline-flex align-items-center justify-content-center mb-4 p-3">
+                            <i class="fa-solid fa-bolt-lightning fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 font-heading" style="color: var(--text-heading);">Instant Deploy</h5>
+                        <p class="small mb-4" style="color: var(--text-sub);">Push changes globally within seconds with automated CI/CD pipeline triggers.</p>
+                    </div>
+                    <div class="pt-3 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
+                        <span class="small fw-semibold" style="color: var(--badge-text);">Latency &lt; 20ms</span>
+                        <a href="#" class="card-link-btn rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="interactive-float-card rounded-5 p-4 h-100 position-relative overflow-hidden d-flex flex-column justify-content-between active-float">
+                    <div class="card-glow-layer"></div>
+                    <div>
+                        <div class="card-icon-badge rounded-4 d-inline-flex align-items-center justify-content-center mb-4 p-3">
+                            <i class="fa-solid fa-brain fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 font-heading" style="color: var(--text-heading);">Predictive Models</h5>
+                        <p class="small mb-4" style="color: var(--text-sub);">Leverage trained AI models to anticipate workflow bottlenecks before they occur.</p>
+                    </div>
+                    <div class="pt-3 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
+                        <span class="small fw-semibold" style="color: var(--badge-text);">Accuracy 99.8%</span>
+                        <a href="#" class="card-link-btn rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="interactive-float-card rounded-5 p-4 h-100 position-relative overflow-hidden d-flex flex-column justify-content-between">
+                    <div class="card-glow-layer"></div>
+                    <div>
+                        <div class="card-icon-badge rounded-4 d-inline-flex align-items-center justify-content-center mb-4 p-3">
+                            <i class="fa-solid fa-cubes fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2 font-heading" style="color: var(--text-heading);">Modular Systems</h5>
+                        <p class="small mb-4" style="color: var(--text-sub);">Seamlessly swap modules as requirements scale without touching baseline logic.</p>
+                    </div>
+                    <div class="pt-3 border-top border-white border-opacity-10 d-flex align-items-center justify-content-between">
+                        <span class="small fw-semibold" style="color: var(--badge-text);">100+ Integrations</span>
+                        <a href="#" class="card-link-btn rounded-circle d-flex align-items-center justify-content-center"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--<div class="row">-->
+<!--    <div class="container px-4 pt-2">-->
+<!--        <div class="row justify-content-center">-->
+<!--            <div class="col-xxl-8 scroll-reveal">-->
+<!--                <div class="row flex-lg-row-reverse align-items-center g-5 py-5">-->
+<!--                    <div class="col-10 col-sm-8 col-lg-6"><img src="static/integral-image.png"-->
+<!--                                                               class="d-block mx-lg-auto img-fluid"-->
+<!--                                                               alt="Bootstrap Themes" width="700" height="500"-->
+<!--                                                               loading="lazy"></div>-->
+<!--                    <div class="col-lg-6"><h1 class="display-5 fw-bold lh-1 mb-3 border-bottom magenta">Empowering Every-->
+<!--                        Student to Succeed</h1>-->
+<!--                        <p class="lead"><b class="fw-bold magenta">INTEGRAL Student Success and Inclusion</b> is a-->
+<!--                            cross-university, non-profit organization dedicated to fostering an inclusive culture where-->
+<!--                            every student feels valued, supported, and inspired to achieve their full potential.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--    <div class="container px-4 pb-2">-->
+<!--        <div class="row justify-content-center">-->
+<!--            <div class="col-xxl-8 scroll-reveal">-->
+<!--                <div class="row flex-lg-row-reverse align-items-center g-5 pb-5">-->
+<!--                    <div class="col-lg-6"><h1 class="display-5 fw-bold lh-1 mb-3 border-bottom magenta">Belonging-->
+<!--                        Through-->
+<!--                        Responsible AI</h1>-->
+<!--                        <p class="lead"><b class="fw-bold magenta">Belonging Through Responsible AI</b> is a program led-->
+<!--                            by-->
+<!--                            INTEGRAL-->
+<!--                            to promote academic excellence and strengthen the university community through the-->
+<!--                            responsible-->
+<!--                            use of-->
+<!--                            AI. Through the student-led projects featured in this sponsorship package, the program helps-->
+<!--                            students-->
+<!--                            leverage responsible Al to advance their research and expand their professional networks.-->
+<!--                        </p>-->
+<!--                    </div>-->
+<!--                    <div class="col-12 col-lg-6">-->
+<!--                        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-2 align-items-center g-3">-->
+<!--                            <div class="col-3 text-center">-->
+<!--                                <div class="border rounded-3 p-4 h-50">-->
+<!--                                    <img src="static/ai-tools.svg" class="img-fluid">-->
+<!--                                </div>-->
+<!--                                <p class="mt-2"><b class="fw-bold magenta">Leverage AI Tools</b></p>-->
+<!--                            </div>-->
+<!--                            <div class="col-3 text-center">-->
+<!--                                <div class="border rounded-3 p-4 h-50">-->
+<!--                                    <img src="static/community-building.svg" class="img-fluid">-->
+<!--                                </div>-->
+<!--                                <p class="mt-2"><b class="fw-bold magenta">Build Communities</b></p>-->
+<!--                            </div>-->
+<!--                            <div class="col-3 text-center">-->
+<!--                                <div class="border rounded-3 p-4 h-50">-->
+<!--                                    <img src="static/expand-network.svg" class="img-fluid">-->
+<!--                                </div>-->
+<!--                                <p class="mt-2"><b class="fw-bold magenta">Expand Networks</b></p>-->
+<!--                            </div>-->
+<!--                            <div class="col-3 text-center">-->
+<!--                                <div class="border rounded-3 p-4 h-50">-->
+<!--                                    <img src="static/research.svg" class="img-fluid">-->
+<!--                                </div>-->
+<!--                                <p class="mt-2"><b class="fw-bold magenta">Advance Research</b></p>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
 {% include "footer.html" %}
 </body>
 </html>
