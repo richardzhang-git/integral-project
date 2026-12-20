@@ -1,7 +1,7 @@
 from flask import Flask, render_template
 
 app = Flask(__name__)
-PAGE_NAMES = [('home', 'Home'), ('prime', 'PRIME'), ('integral_connect', 'Integral Connect'), ('nyc_conference', 'NYC Conference'), ('sponsorships', 'Sponsorships')]
+PAGE_NAMES = [('home', 'Home'), ('prime', 'PRIME'), ('integral_connect', 'Integral Connect'), ('nyc_conference', 'NYC Conference')]
 
 @app.route("/")
 def home():
@@ -14,9 +14,9 @@ def integral_connect():
     return render_template("integral-connect.html", pages=PAGE_NAMES)
 @app.route("/nyc-conference")
 def nyc_conference():
-    return render_template("nyc-conference.html", pages=PAGE_NAMES)
-@app.route("/sponsorships")
-def sponsorships():
-    return render_template("sponsorships.html", pages=PAGE_NAMES)
+    return render_template("integral-symposium.html", pages=PAGE_NAMES)
+# @app.route("/sponsorships")
+# def sponsorships():
+#     return render_template("sponsorships.html", pages=PAGE_NAMES)
 if __name__ == "__main__":
     app.run(debug=True)
