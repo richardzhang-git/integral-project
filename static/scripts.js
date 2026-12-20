@@ -11,8 +11,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const badgeEl = document.getElementById('traitBadge');
     const titleEl = document.getElementById('traitTitle');
     const descEl = document.getElementById('traitDesc');
+    const themeBgEl = document.getElementById('traitThemeBg');
+    const fadeMaskEl = document.getElementById('traitFadeMask');
 
     if (!banner || !titleEl) return;
+
+    function lerp(start, end, t) {
+        return Math.round(start + (end - start) * t);
+    }
+
+    function updateTraitThemeBlend(progress) {
+        if (!themeBgEl || !fadeMaskEl) return;
+
+        // First 1/4 (0.0 -> 0.25) transitions from light (#EBEAE8) to lavender-tint (#D7D6E6)
+        const blendT = Math.max(0, Math.min(1, progress / 0.25));
+
+        const r = lerp(235, 215, blendT);
+        const g = lerp(234, 214, blendT);
+        const b = lerp(232, 230, blendT);
+
+        const solidColor = `rgb(${r}, ${g}, ${b})`;
+        const midColor = `rgba(${r}, ${g}, ${b}, 0.72)`;
+
+        themeBgEl.style.background = solidColor;
+        fadeMaskEl.style.setProperty('--banner-bg', solidColor);
+        fadeMaskEl.style.setProperty('--fade-mid', midColor);
+    }
 
     let activeIndex = -1;
     let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -31,6 +55,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const scrolled = -rect.top;
         let progress = scrolled / totalDistance;
         progress = Math.max(0, Math.min(1, progress));
+
+        updateTraitThemeBlend(progress);
 
         const index = Math.min(
             Math.floor(progress * traits.length),

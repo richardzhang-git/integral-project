@@ -10,7 +10,7 @@
     /* Exact Theme Background Colors */
     --theme-light: #EBEAE8;
     --theme-lavender: #D7D6E6;
-    --theme-plum: #220B19;
+    --theme-plum: #542742;
     --theme-footer: #F8F9FB;
 
     /* Fonts & Banner Theme Defaults */
@@ -199,19 +199,19 @@ body {
 /* Preset Variations within Palette */
 [data-banner-theme="deep-plum"] {
     --banner-bg: var(--theme-plum);
-    --banner-bg-gradient: linear-gradient(180deg, var(--theme-plum) 0%, #2C1021 50%, var(--theme-plum) 100%);
-    --gradient-accent: linear-gradient(135deg, #A19FC4 0%, #EBEAE8 100%);
-    --glow-color: rgba(215, 214, 230, 0.18);
+    --banner-bg-gradient: linear-gradient(180deg, var(--theme-plum) 0%, #63304E 50%, var(--theme-plum) 100%);
+    --gradient-accent: linear-gradient(135deg, #D7D6E6 0%, #FFFFFF 100%);
+    --glow-color: rgba(215, 214, 230, 0.22);
     --glow-fade: rgba(215, 214, 230, 0);
-    --fade-mid: rgba(34, 11, 25, 0.75);
-    --card-bg: rgba(45, 16, 34, 0.85);
-    --card-border: rgba(215, 214, 230, 0.2);
-    --border-line: rgba(215, 214, 230, 0.15);
-    --text-heading: #F5F4F2;
-    --text-sub: #D7D6E6;
-    --badge-bg: rgba(215, 214, 230, 0.12);
-    --badge-text: #EBEAE8;
-    --badge-border: rgba(215, 214, 230, 0.25);
+    --fade-mid: rgba(84, 39, 66, 0.75);
+    --card-bg: rgba(99, 48, 78, 0.78);
+    --card-border: rgba(215, 214, 230, 0.28);
+    --border-line: rgba(215, 214, 230, 0.2);
+    --text-heading: #F8F6F9;
+    --text-sub: #E4E1EE;
+    --badge-bg: rgba(215, 214, 230, 0.16);
+    --badge-text: #F2EFF6;
+    --badge-border: rgba(215, 214, 230, 0.3);
     --btn-bg: #8B3A62;
 }
 
@@ -244,38 +244,44 @@ body {
     --btn-bg: #6B204B;
 }
 
-/* FULL-WIDTH BANNER CONTAINER (overflow: visible lets side glows bleed into spacers/neighbor sections without clipping BS5 rows) */
+/* FULL-WIDTH BANNER CONTAINER */
 .impact-banner {
     position: relative;
+    z-index: 1;
     width: 100%;
-    margin-inline: 0;
+    margin: 0;
     background: var(--banner-bg-gradient);
     border-radius: 0 !important;
     overflow: visible;
-    border-left: none;
-    border-right: none;
-    transition: all 0.4s ease;
+    border: 0;
+    transition: background 0.4s ease;
     min-height: 260px;
 }
 
-/* HALFTONE DOT PATTERN OVERLAY FROM PALETTE (contained to banner bounds) */
+/* HALFTONE DOT PATTERN OVERLAY FROM PALETTE */
 .halftone-overlay {
     position: absolute;
-    top: 0;
+    top: -40px;
+    bottom: -40px;
     right: 0;
-    bottom: 0;
     width: 45%;
     z-index: 2;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
     background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
     background-size: 14px 14px;
-    opacity: 0.15;
-    mask-image: linear-gradient(to right, transparent 0%, black 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 100%);
+    opacity: 0.16;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, black 100%),
+        linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, black 100%),
+        linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    mask-composite: intersect;
 }
 
-/* PARTIAL BACKGROUND IMAGE & FADE OVERLAY (contained to banner bounds) */
+/* PARTIAL BACKGROUND IMAGE & FADE OVERLAY */
 .banner-bg-wrapper {
     position: absolute;
     top: 0;
@@ -284,22 +290,25 @@ body {
     height: 100%;
     z-index: 1;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, #000 18%, #000 82%, rgba(0, 0, 0, 0.35) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, #000 18%, #000 82%, rgba(0, 0, 0, 0.35) 100%);
     transition: width 0.4s ease;
-}
-
-.banner-bg-wrapper.left-side {
-    right: auto;
-    left: 0;
 }
 
 .banner-bg-img {
     width: 100%;
     height: 100%;
+    opacity: 1;
     object-fit: cover;
     object-position: center;
     filter: contrast(1.05) brightness(0.95);
     transition: transform 0.8s ease;
+}
+
+.banner-bg-wrapper.left-side {
+    right: auto;
+    left: 0;
 }
 
 .impact-banner:hover .banner-bg-img {
@@ -312,37 +321,106 @@ body {
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    overflow: hidden;
+    overflow: visible;
     background:
-        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
-        linear-gradient(90deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
-    transition: background 0.4s ease;
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            transparent 45%,
+            transparent 75%,
+            var(--banner-bg) 100%
+        ),
+        linear-gradient(
+            90deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+    transition: background 0.35s ease;
+}
+
+.impact-banner[data-banner-align="right"] .banner-fade-mask {
+    background:
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            transparent 45%,
+            transparent 75%,
+            var(--banner-bg) 100%
+        ),
+        linear-gradient(
+            270deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
 }
 
 .banner-bg-wrapper.left-side ~ .banner-fade-mask {
     background:
-        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
-        linear-gradient(270deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            rgba(235, 234, 232, 0.25) 28%,
+            transparent 65%,
+            transparent 100%
+        ),
+        linear-gradient(
+            270deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
 }
 
-/* AMBIENT SIDE GLOW (spills vertically past top/bottom borders into adjacent spacers & sections) */
+/* AMBIENT CIRCULAR GLOW */
 .banner-glow {
     position: absolute;
-    width: 560px;
-    height: 560px;
-    background: radial-gradient(circle, var(--glow-color) 0%, var(--glow-fade) 72%);
-    filter: blur(80px);
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(139, 58, 98, 0.24) 0%, rgba(154, 91, 123, 0.12) 45%, rgba(139, 58, 98, 0) 72%);
+    filter: blur(70px);
     border-radius: 50%;
     pointer-events: none;
+    overflow: visible;
     z-index: 3;
-    top: -160px;
-    left: -120px;
+    top: -120px;
+    bottom: auto;
+    left: -40px;
     transition: background 0.4s ease;
 }
 
 .impact-banner[data-banner-align="right"] .banner-glow {
     left: auto;
-    right: -120px;
+    right: -40px;
+}
+
+#traitBanner .banner-glow {
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    top: -180px;
+    left: -120px;
+    z-index: 3;
+    overflow: visible;
+}
+
+.banner-bottom-spill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -110px;
+    height: 140px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        var(--banner-bg) 0%,
+        transparent 100%
+    );
 }
 
 /* CONTENT LAYER */
@@ -467,20 +545,31 @@ body {
 .impact-banner[data-banner-align="right"] .halftone-overlay {
     left: 0;
     right: auto;
-    mask-image: linear-gradient(to left, transparent 0%, black 100%);
-    -webkit-mask-image: linear-gradient(to left, transparent 0%, black 100%);
-}
-
-.impact-banner[data-banner-align="right"] .banner-fade-mask {
-    background:
-        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
-        linear-gradient(270deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
+    -webkit-mask-image:
+        linear-gradient(to left, transparent 0%, black 100%),
+        linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, transparent 0%, black 100%),
+        linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+    mask-composite: intersect;
 }
 
 /* Sticky Pinning Overrides (Bootstrap 5 .sticky-top compatible) */
 #traitBanner {
-    overflow: visible !important;
     position: relative;
+    z-index: 1;
+    background: var(--theme-light);
+    --banner-bg: var(--theme-light);
+    overflow: visible !important;
+}
+
+.trait-theme-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: none;
 }
 
 #traitBanner .sticky-top {
@@ -493,49 +582,66 @@ body {
 }
 
 #traitBanner .banner-bg-wrapper,
-#traitBanner .halftone-overlay,
-#traitBanner .banner-fade-mask {
+#traitBanner .halftone-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    overflow: hidden;
+    overflow: visible;
 }
 
-#traitBanner .banner-glow {
+#traitBanner .banner-fade-mask {
     position: absolute;
-    width: 600px;
-    height: 600px;
-    top: -160px;
-    left: -120px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
     overflow: visible;
+    background:
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            transparent 30%,
+            transparent 70%,
+            var(--banner-bg) 100%
+        ),
+        linear-gradient(
+            90deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+    transition: none;
 }
 
 /* Base transition */
 .trait-slide-content {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
     transform: translateY(0);
     opacity: 1;
+    will-change: transform, opacity;
 }
 
-/* Exit animations depending on direction */
 .trait-slide-content.slide-out-up {
-    transform: translateY(-25px);
-    opacity: 0;
-}
-.trait-slide-content.slide-out-down {
-    transform: translateY(25px);
+    transform: translateY(-12px);
     opacity: 0;
 }
 
-/* Entrance animations depending on direction */
-.trait-slide-content.slide-in-from-bottom {
-    transform: translateY(25px);
+.trait-slide-content.slide-out-down {
+    transform: translateY(12px);
     opacity: 0;
 }
+
+.trait-slide-content.slide-in-from-bottom {
+    transform: translateY(12px);
+    opacity: 0;
+}
+
 .trait-slide-content.slide-in-from-top {
-    transform: translateY(-25px);
+    transform: translateY(-12px);
     opacity: 0;
 }
 
@@ -549,8 +655,9 @@ body {
     .banner-fade-mask {
         background: linear-gradient(180deg,
             rgba(235, 234, 232, 0.2) 0%,
-            var(--banner-bg) 80%,
-            var(--banner-bg) 100%) !important;
+            var(--banner-bg) 75%,
+            var(--banner-bg) 92%,
+            transparent 100%) !important;
     }
     .impact-banner {
         min-height: auto;
@@ -678,11 +785,13 @@ body {
 /* Gradient Spacers */
 .banner-gradient-spacer {
     position: relative;
-    z-index: 1;
+    z-index: 0;
     width: 100%;
     pointer-events: none;
     background: transparent;
-    margin-block: -1px;
+    margin-top: -12px;
+    margin-bottom: -12px;
+    padding-block: 12px;
 }
 
 /* Lavender tint -> Regular / Light */
@@ -718,4 +827,9 @@ body {
 /* Deep plum -> Footer */
 .banner-gradient-spacer[data-from-theme="deep-plum"][data-to-theme="footer"] {
     background: linear-gradient(to bottom, var(--theme-plum), var(--theme-footer));
+}
+
+.top-spacer {
+    height: 100px;
+    background-color: var(--theme-lavender);
 }

@@ -17,7 +17,7 @@
     </div>
 </header>
 
-<div class="banner-gradient-spacer" data-from-theme="light" data-to-theme="lavender-tint" aria-hidden="true" style="height:120px"></div>
+<div class="top-spacer" aria-hidden="true"></div>
 
 <!-- Banner 1: Lavender Tint (Image Left, Text Right) -->
 <div class="impact-banner" data-banner-theme="lavender-tint" data-banner-align="right">
@@ -122,18 +122,20 @@
         </div>
     </div>
 </div>
-
-<div class="banner-gradient-spacer" data-from-theme="light" data-to-theme="lavender-tint" aria-hidden="true" style="height:120px"></div>
-
 <!-- Banner 3: Sticky Trait Banner -->
 <div class="impact-banner py-4" data-banner-theme="lavender-tint" id="traitBanner" style="min-height: 350vh;">
+    <!-- Dynamic Theme Background Layer (starts light for first 1/4 scroll, blends to lavender-tint) -->
+    <div id="traitThemeBg" class="trait-theme-bg" style="background: var(--theme-light);"></div>
+
+    <!-- Background Layers -->
     <div class="banner-bg-wrapper">
         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="banner-bg-img" alt="Background">
     </div>
-    <div class="banner-fade-mask"></div>
+    <div id="traitFadeMask" class="banner-fade-mask" style="--banner-bg: var(--theme-light); --fade-mid: rgba(235, 234, 232, 0.72);"></div>
     <div class="halftone-overlay"></div>
     <div class="banner-glow"></div>
 
+    <!-- Pinned Sticky Container -->
     <div class="sticky-top">
         <div class="container banner-content w-100">
             <div class="row align-items-center g-5">
