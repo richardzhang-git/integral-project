@@ -138,10 +138,12 @@
             box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14);
         }
 
-        /* Image Beside Testimonial */
+        /* Taller Image Beside Long Testimonial */
         .placeholder-img-wrap {
             overflow: hidden;
             border-radius: 0.75rem;
+            max-width: 260px;
+            margin-inline: auto;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -152,8 +154,9 @@
 
         .placeholder-img {
             width: 100%;
-            height: 220px;
+            height: 320px;
             object-fit: cover;
+            object-position: center 15%;
             background-color: #e9ecef;
             display: block;
             border-radius: 0.75rem;
@@ -161,7 +164,7 @@
         }
 
         .placeholder-img-wrap:hover .placeholder-img {
-            transform: scale(1.04);
+            transform: scale(1.03);
         }
     </style>
 </head>
@@ -220,14 +223,14 @@
 
                 <!-- Isabela's Quote + Side Photo -->
                 <div class="row align-items-center g-4 mb-3">
-                    <div class="col-md-5 ic-scroll-left">
+                    <div class="col-md-4 ic-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <img src="static/Isabela Souza Cefrin da Silva.jpg"
+                            <img src="static/Isabela_Souza_Cefrin_da_Silva.jpg"
                                  alt="Isabela Souza Cefrin da Silva, IC-lead"
                                  class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
-                    <div class="col-md-7 ic-scroll-right">
+                    <div class="col-md-8 ic-scroll-right">
                         <div class="ic-testimonial-card">
                             <p class="lead testimonial mb-2" style="color: #1a1a1a;">
                                 "Leading Integral Connect is especially meaningful because they create the welcoming community I

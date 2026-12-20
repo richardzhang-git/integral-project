@@ -13,10 +13,25 @@
 
         /* Hero background sizing & fallback safeguard */
         .stem-hero {
+            position: relative;
+            overflow: hidden;
             min-height: 55vh;
-            background-size: cover !important;
-            background-position: center !important;
-            background-repeat: no-repeat !important;
+            background-image: url('/static/IMG_6535.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .stem-hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(20, 10, 16, 0.45);
+            z-index: 0;
+        }
+
+        .stem-hero .container {
+            position: relative;
+            z-index: 1;
         }
 
         /* Hero Entrance Animations */
@@ -159,11 +174,9 @@
 {% include "nav-bar.html" %}
 
 <!-- Hero Section -->
-<header class="hero-section stem-hero d-flex align-items-center justify-content-center text-center text-white"
-        style="background-image: url('/static/IMG_6593.jpeg') !important;">
+<header class="hero-section stem-hero d-flex align-items-center justify-content-center text-center text-white">
     <div class="hero-overlay"></div>
-    <div class="container position-relative z-1">
-        <img src="/static/IMG_6593.jpg" alt="test" style="max-height: 150px; position: relative; z-index: 2;">
+    <div class="container">
         <h1 class="display-1 fw-bold stem-hero-animate">STEM Starts Here</h1>
         <p class="lead stem-hero-animate-delay fw-normal">
             <strong class="fw-bold">C</strong>elebrating <strong class="fw-bold">W</strong>aterloo <strong class="fw-bold">R</strong>egion <strong class="fw-bold">I</strong>nnovators
@@ -178,20 +191,20 @@
             <div class="col-xxl-8 stem-scroll-reveal">
                 <div class="row flex-lg-row-reverse align-items-center g-5 pt-2">
                     <div class="col-lg-7 stem-scroll-right">
-                        <h2 class="display-6 fw-bold lh-1 mb-3 magenta">About STEM Starts Here</h2>
+                        <h2 class="display-6 fw-bold lh-1 mb-3 magenta">Honoured to Join STEM Starts Here</h2>
                         <p class="lead mb-0" style="color: #1a1a1a; line-height: 1.65;">
-                            Hosted by the City of Waterloo Museum and Conestoga Mall alongside the
-                            <em>Iron Willed: Women in STEM</em> exhibition, this free, family-friendly event
-                            spotlights Waterloo Region innovators and invites kids to explore STEM through
-                            hands-on activities.
+                            We at INTEGRAL were deeply honoured to be invited by the City of Waterloo to take
+                            part in <strong>STEM Starts Here</strong>, hosted alongside Conestoga Mall and the
+                            <em>Iron Willed: Women in STEM</em> exhibition. Being part of this free,
+                            family-friendly showcase allowed our team to celebrate Waterloo Region innovators and
+                            welcome kids and families into hands-on STEM discovery.
                         </p>
                     </div>
                     <div class="col-10 col-sm-8 col-lg-5 mx-auto stem-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 1: Swap with <img src="/static/stem-photo-1.jpg" alt="STEM Starts Here booth" class="img-fluid w-100 placeholder-img p-0"> -->
-                            <div class="placeholder-img">
-                                <span>Photo 1: Event Overview / Booth</span>
-                            </div>
+                            <img src="/static/IMG_6568.jpg"
+                                 alt="INTEGRAL team and booth at STEM Starts Here"
+                                 class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
                 </div>
@@ -203,7 +216,7 @@
     <div class="container px-4 py-4">
         <div class="row justify-content-center">
             <div class="col-xxl-8 stem-scroll-reveal">
-                <h2 class="fw-bold mb-4 magenta text-center">Event Details</h2>
+                <h2 class="fw-bold mb-4 magenta text-center">Where We Joined In</h2>
                 <div class="row g-4">
                     <div class="col-md-4">
                         <div class="stem-card">
@@ -243,24 +256,24 @@
                 <div class="row align-items-center g-4">
                     <div class="col-md-7 stem-scroll-left">
                         <div class="stem-accent-card">
-                            <h4 class="fw-bold magenta mb-2">How Organizations Participate</h4>
+                            <h4 class="fw-bold magenta mb-2">Sharing Hands-On STEM with Our Community</h4>
                             <p class="lead mb-2" style="color: #1a1a1a;">
-                                Local groups host an interactive booth with a hands-on activity for kids and
-                                families—such as science experiments, coding challenges, engineering activities,
-                                robotics demos, or maker projects.
+                                Through the City of Waterloo's invitation, local groups hosted interactive booths
+                                featuring hands-on activities for kids and families—from science experiments and
+                                coding challenges to engineering activities, robotics demos, and maker projects.
                             </p>
                             <p class="mb-0" style="color: #1a1a1a;">
-                                Space, tables, and chairs are provided free of charge; groups bring their activity,
-                                materials, and enthusiasm for sharing STEM.
+                                We are grateful to the City of Waterloo for providing the space, tables, and
+                                chairs so our team could focus on bringing interactive activities, materials, and
+                                our enthusiasm for STEM to visitors.
                             </p>
                         </div>
                     </div>
                     <div class="col-md-5 stem-scroll-right">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 2: Swap with <img src="/static/stem-photo-2.jpg" alt="Hands-on STEM activity" class="img-fluid w-100 placeholder-img p-0"> -->
-                            <div class="placeholder-img">
-                                <span>Photo 2: Hands-On Activity</span>
-                            </div>
+                            <img src="/static/IMG_6593.jpg"
+                                 alt="Hands-on STEM activity with INTEGRAL at STEM Starts Here"
+                                 class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
                 </div>
@@ -269,47 +282,28 @@
     </div>
 
     <!-- Section 3: Community Impact + Photo 3 (Left) -->
-    <div class="container px-4 py-4">
+    <div class="container px-4 pt-4 pb-5">
         <div class="row justify-content-center">
             <div class="col-xxl-8">
                 <div class="row flex-md-row-reverse align-items-center g-4">
                     <div class="col-md-7 stem-scroll-right">
                         <div class="stem-accent-card">
-                            <h4 class="fw-bold magenta mb-2">Community Impact</h4>
+                            <h4 class="fw-bold magenta mb-2">What This Partnership Meant to Us</h4>
                             <ul class="mb-0 lead" style="color: #1a1a1a;">
-                                <li>Inspire future innovators and STEM leaders</li>
-                                <li>Showcase your organization and its work</li>
-                                <li>Connect with families across Waterloo Region</li>
-                                <li>Celebrate local people shaping the future through STEM</li>
+                                <li>Helping spark curiosity in future innovators and STEM leaders</li>
+                                <li>Sharing INTEGRAL's mission and work with local visitors</li>
+                                <li>Connecting directly with families across Waterloo Region</li>
+                                <li>Celebrating local people shaping the future through STEM alongside the City of Waterloo</li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-5 stem-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 3: Swap with <img src="/static/stem-photo-3.jpg" alt="Community families at STEM event" class="img-fluid w-100 placeholder-img p-0"> -->
-                            <div class="placeholder-img">
-                                <span>Photo 3: Families &amp; Community</span>
-                            </div>
+                            <img src="/static/IMG_6528.jpg"
+                                 alt="Families and community members connecting with INTEGRAL at STEM Starts Here"
+                                 class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Event Contact -->
-    <div class="container px-4 pt-2 pb-5">
-        <div class="row justify-content-center">
-            <div class="col-xxl-8 stem-scroll-reveal">
-                <div class="stem-accent-card">
-                    <h5 class="fw-bold magenta mb-2">Event Contact</h5>
-                    <p class="mb-2" style="color: #1a1a1a;">
-                        Interested groups were asked to reach out to <strong>Jennifer Huber</strong> at
-                        <a href="mailto:Jennifer.Huber@waterloo.ca" class="magenta fw-bold text-decoration-none">Jennifer.Huber@waterloo.ca</a>.
-                    </p>
-                    <p class="mb-0 text-muted small">
-                        Original deadline: July 30, 2026 (extended to August 10, 2026).
-                    </p>
                 </div>
             </div>
         </div>

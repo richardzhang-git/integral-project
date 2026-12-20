@@ -109,10 +109,12 @@
             box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14) !important;
         }
 
-        /* 4. Testimonial Placeholder Images Hover Zoom & Lift */
+        /* 4. Testimonial Images: More Compact Proportions + Head Framing */
         .placeholder-img-wrap {
             overflow: hidden;
             border-radius: 0.75rem;
+            max-width: 250px;
+            margin-inline: auto;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -123,9 +125,9 @@
 
         .placeholder-img {
             width: 100%;
-            height: 220px;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
-            object-position: center 20%;
+            object-position: center 15%;
             background-color: #e9ecef;
             display: flex;
             align-items: center;
@@ -140,7 +142,7 @@
         }
 
         .placeholder-img-wrap:hover .placeholder-img {
-            transform: scale(1.04);
+            transform: scale(1.03);
             border-color: #6B123A;
         }
     </style>
@@ -195,14 +197,14 @@
 
                 <!-- Row 1: Vani's Quote (Verbatim) -->
                 <div class="row align-items-center g-4 mb-5">
-                    <div class="col-md-5 scroll-left">
+                    <div class="col-md-4 scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
                             <img src="static/vani.jpg"
                                  alt="Vani, PRIME mentee"
                                  class="img-fluid w-100 placeholder-img p-0 border-0">
                         </div>
                     </div>
-                    <div class="col-md-7 scroll-right">
+                    <div class="col-md-8 scroll-right">
                         <div class="testimonial-card p-4 rounded-3 shadow-sm">
                             <p class="lead mb-2" style="color: #1a1a1a;">"Participating in this program has been transformative,
                                 motivating me to apply for graduate school despite not initially planning to do so."</p>
@@ -213,14 +215,14 @@
 
                 <!-- Row 2: Cece's Quote (Verbatim) -->
                 <div class="row align-items-center g-4 flex-md-row-reverse">
-                    <div class="col-md-5 scroll-right">
+                    <div class="col-md-4 scroll-right">
                         <div class="placeholder-img-wrap shadow-sm">
                             <img src="static/Cece Henderson.jpg"
                                  alt="Cece Henderson, PRIME mentor"
                                  class="img-fluid w-100 placeholder-img p-0 border-0">
                         </div>
                     </div>
-                    <div class="col-md-7 scroll-left">
+                    <div class="col-md-8 scroll-left">
                         <div class="testimonial-card p-4 rounded-3 shadow-sm">
                             <p class="lead mb-2" style="color: #1a1a1a;">"On the toughest day of this semester, being a mentor reminds me why I am in
                                 graduate
