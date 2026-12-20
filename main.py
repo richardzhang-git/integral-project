@@ -10,7 +10,7 @@ PAGE_NAMES = [
     ('integral_connect', 'Integral Connect'),
     (None, 'INTEGRAL Symposium', [
         ('nyc_conference', 'NYC Conference'),
-        ('symposium_2', 'Second Symposium'),  # <-- Rename this!
+        ('stem_starts_here', 'STEM Starts Here'),
     ]),
 ]
 
@@ -30,9 +30,9 @@ def integral_connect():
 def nyc_conference():
     return render_template("integral-symposium.html", pages=PAGE_NAMES)
 
-@app.route("/symposium-2")
-def symposium_2():
-    return render_template("symposium-2.html", pages=PAGE_NAMES)  # <-- Make sure this HTML file exists in templates/
+@app.route("/stem-starts-here")
+def stem_starts_here():
+    return render_template("stem-starts-here.html", pages=PAGE_NAMES)
 
 # @app.route("/sponsorships")
 # def sponsorships():
