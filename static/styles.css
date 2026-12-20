@@ -326,8 +326,8 @@ body {
         linear-gradient(
             180deg,
             var(--banner-bg) 0%,
-            transparent 45%,
-            transparent 75%,
+            transparent 22%,
+            transparent 78%,
             var(--banner-bg) 100%
         ),
         linear-gradient(
@@ -340,13 +340,13 @@ body {
     transition: background 0.35s ease;
 }
 
-.impact-banner[data-banner-align="right"] .banner-fade-mask {
+.banner-bg-wrapper.left-side ~ .banner-fade-mask {
     background:
         linear-gradient(
             180deg,
             var(--banner-bg) 0%,
-            transparent 45%,
-            transparent 75%,
+            transparent 22%,
+            transparent 78%,
             var(--banner-bg) 100%
         ),
         linear-gradient(
@@ -358,14 +358,14 @@ body {
         );
 }
 
-.banner-bg-wrapper.left-side ~ .banner-fade-mask {
+.impact-banner[data-banner-align="right"] .banner-fade-mask {
     background:
         linear-gradient(
             180deg,
             var(--banner-bg) 0%,
-            rgba(235, 234, 232, 0.25) 28%,
-            transparent 65%,
-            transparent 100%
+            transparent 22%,
+            transparent 78%,
+            var(--banner-bg) 100%
         ),
         linear-gradient(
             270deg,
@@ -396,16 +396,6 @@ body {
 .impact-banner[data-banner-align="right"] .banner-glow {
     left: auto;
     right: -40px;
-}
-
-#traitBanner .banner-glow {
-    position: absolute;
-    width: 640px;
-    height: 640px;
-    top: -180px;
-    left: -120px;
-    z-index: 3;
-    overflow: visible;
 }
 
 .banner-bottom-spill {
@@ -603,8 +593,8 @@ body {
         linear-gradient(
             180deg,
             var(--banner-bg) 0%,
-            transparent 30%,
-            transparent 70%,
+            transparent 20%,
+            transparent 80%,
             var(--banner-bg) 100%
         ),
         linear-gradient(
@@ -617,6 +607,16 @@ body {
     transition: none;
 }
 
+#traitBanner .banner-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -180px;
+    left: -120px;
+    z-index: 3;
+    overflow: visible;
+}
+
 /* Base transition */
 .trait-slide-content {
     transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
@@ -625,21 +625,21 @@ body {
     will-change: transform, opacity;
 }
 
+/* Exit animations depending on direction */
 .trait-slide-content.slide-out-up {
     transform: translateY(-12px);
     opacity: 0;
 }
-
 .trait-slide-content.slide-out-down {
     transform: translateY(12px);
     opacity: 0;
 }
 
+/* Entrance animations depending on direction */
 .trait-slide-content.slide-in-from-bottom {
     transform: translateY(12px);
     opacity: 0;
 }
-
 .trait-slide-content.slide-in-from-top {
     transform: translateY(-12px);
     opacity: 0;
