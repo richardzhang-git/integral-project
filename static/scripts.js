@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
     const traits = [
-        { badge: "01 / 04", title: "Velocity", desc: "Optimized for swift execution and rapid deployment cycles." },
-        { badge: "02 / 04", title: "Precision", desc: "Meticulous attention to layout accuracy and code clarity." },
-        { badge: "03 / 04", title: "Resilience", desc: "Robust architecture built to handle scale seamlessly under heavy load." },
-        { badge: "04 / 04", title: "Adaptability", desc: "Flexible frameworks tailored dynamically to evolving design needs." }
+        { badge: "01 / 04", title: "Leverage AI Tools", desc: "Go beyond the hype. Apply ethical, practical AI to streamline your workflow and tackle complex academic challenges." },
+        { badge: "02 / 04", title: "Expand Your Network", desc: "Connect with peers, mentors, and industry leaders across universities who share your drive for responsible innovation." },
+        { badge: "03 / 04", title: "Build Communities", desc: "Collaborate on student-led initiatives that foster belonging and turn shared ideas into lasting campus impact." },
+        { badge: "04 / 04", title: "Advance Research", desc: "Accelerate discovery by combining human curiosity with responsible AI to elevate the quality and reach of your work." }
     ];
 
     const banner = document.getElementById('traitBanner');

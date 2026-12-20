@@ -7,16 +7,24 @@
     --light-grey: rgb(215, 215, 215);
     --light-blue: rgb(215, 225, 235);
 
+    /* Exact Theme Background Colors */
+    --theme-light: #EBEAE8;
+    --theme-lavender: #D7D6E6;
+    --theme-plum: #220B19;
+    --theme-footer: #F8F9FB;
+
     /* Fonts & Banner Theme Defaults */
     --font-heading: 'Plus Jakarta Sans', sans-serif;
     --font-body: 'Inter', sans-serif;
-    --banner-bg: #EBEAE8;
-    --banner-bg-gradient: linear-gradient(120deg, #F5F4F2 0%, #EBEAE8 40%, #D7D6E6 100%);
+    --banner-bg: var(--theme-light);
+    --banner-bg-gradient: linear-gradient(180deg, var(--theme-light) 0%, #EFECEB 50%, var(--theme-light) 100%);
     --gradient-accent: linear-gradient(135deg, #6B204B 0%, #8B3A62 50%, #9A5B7B 100%);
-    --glow-color: rgba(139, 58, 98, 0.15);
-    --card-bg: rgba(255, 255, 255, 0.75);
+    --glow-color: rgba(139, 58, 98, 0.16);
+    --glow-fade: rgba(139, 58, 98, 0);
+    --fade-mid: rgba(235, 234, 232, 0.7);
+    --card-bg: rgba(255, 255, 255, 0.78);
     --card-border: rgba(154, 91, 123, 0.2);
-    --border-line: rgba(139, 58, 98, 0.18);
+
     --text-heading: #2D1824;
     --text-sub: #524750;
     --badge-bg: rgba(139, 58, 98, 0.1);
@@ -37,7 +45,7 @@ body {
     padding-bottom: 3rem;
 }
 
-/* Nav Link States */
+/* Nav Link States (Bootstrap 5 compatible) */
 .nav-link:active {
     transform: scale(0.95);
 }
@@ -72,7 +80,7 @@ body {
 
 .footer-nav {
     background-image: url('footer-design.jpg');
-    background-size: auto cover;
+    background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
     padding: 60px 0;
@@ -107,10 +115,11 @@ body {
     border-bottom: 0 !important;
 }
 
-@keyframes scroll-fade-in {
+/* Hero & Scroll-Driven Animations */
+@keyframes hero-fade-up {
     from {
         opacity: 0;
-        transform: translateY(35px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -118,26 +127,83 @@ body {
     }
 }
 
+.hero-animate {
+    animation: hero-fade-up 0.9s ease-out both;
+}
+
+.hero-animate-delay {
+    animation: hero-fade-up 0.9s ease-out 0.2s both;
+}
+
+@keyframes scroll-fade-in {
+    from {
+        opacity: 0.2;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scroll-slide-left {
+    from {
+        opacity: 0.2;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scroll-slide-right {
+    from {
+        opacity: 0.2;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 .scroll-reveal {
     animation: scroll-fade-in linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 40%;
+    animation-range: entry 0% cover 22%;
 }
 
-.scroll-reveal.animation-locked {
+.scroll-left {
+    animation: scroll-slide-left linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+}
+
+.scroll-right {
+    animation: scroll-slide-right linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+}
+
+.scroll-reveal.animation-locked,
+.scroll-left.animation-locked,
+.scroll-right.animation-locked {
     animation-timeline: none !important;
     animation-range: none !important;
     animation-processor: none !important;
     opacity: 1 !important;
-    transform: translateY(0) !important;
+    transform: translate(0, 0) !important;
 }
 
 /* Preset Variations within Palette */
 [data-banner-theme="deep-plum"] {
-    --banner-bg: #220B19;
-    --banner-bg-gradient: linear-gradient(120deg, #2D1022 0%, #1D0815 60%, #3A142A 100%);
-    --gradient-accent: linear-gradient(135deg, #D7D6E6 0%, #EBEAE8 100%);
-    --glow-color: rgba(215, 214, 230, 0.15);
+    --banner-bg: var(--theme-plum);
+    --banner-bg-gradient: linear-gradient(180deg, var(--theme-plum) 0%, #2C1021 50%, var(--theme-plum) 100%);
+    --gradient-accent: linear-gradient(135deg, #A19FC4 0%, #EBEAE8 100%);
+    --glow-color: rgba(215, 214, 230, 0.18);
+    --glow-fade: rgba(215, 214, 230, 0);
+    --fade-mid: rgba(34, 11, 25, 0.75);
     --card-bg: rgba(45, 16, 34, 0.85);
     --card-border: rgba(215, 214, 230, 0.2);
     --border-line: rgba(215, 214, 230, 0.15);
@@ -155,19 +221,19 @@ body {
 }
 
 [data-banner-theme="deep-plum"] .banner-fade-mask {
-    background: linear-gradient(90deg,
-        #220B19 0%,
-        #220B19 35%,
-        rgba(34, 11, 25, 0.75) 65%,
-        transparent 100%);
+    background:
+        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
+        linear-gradient(90deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
 }
 
 [data-banner-theme="lavender-tint"] {
-    --banner-bg: #D7D6E6;
-    --banner-bg-gradient: linear-gradient(120deg, #E2E1EE 0%, #D7D6E6 50%, #C8C6DD 100%);
+    --banner-bg: var(--theme-lavender);
+    --banner-bg-gradient: linear-gradient(180deg, var(--theme-lavender) 0%, #E2E1EE 50%, var(--theme-lavender) 100%);
     --gradient-accent: linear-gradient(135deg, #6B204B 0%, #9A5B7B 100%);
-    --glow-color: rgba(107, 32, 75, 0.12);
-    --card-bg: rgba(255, 255, 255, 0.8);
+    --glow-color: rgba(107, 32, 75, 0.16);
+    --glow-fade: rgba(107, 32, 75, 0);
+    --fade-mid: rgba(215, 214, 230, 0.72);
+    --card-bg: rgba(255, 255, 255, 0.82);
     --card-border: rgba(107, 32, 75, 0.15);
     --border-line: rgba(107, 32, 75, 0.15);
     --text-heading: #2D1022;
@@ -178,23 +244,21 @@ body {
     --btn-bg: #6B204B;
 }
 
-/* FULL-WIDTH ZERO-MARGIN BANNER CONTAINER */
+/* FULL-WIDTH BANNER CONTAINER (overflow: visible lets side glows bleed into spacers/neighbor sections without clipping BS5 rows) */
 .impact-banner {
     position: relative;
     width: 100%;
     margin-inline: 0;
     background: var(--banner-bg-gradient);
     border-radius: 0 !important;
-    overflow: hidden;
-    border-top: 1px solid var(--border-line);
-    border-bottom: 1px solid var(--border-line);
+    overflow: visible;
     border-left: none;
     border-right: none;
     transition: all 0.4s ease;
     min-height: 260px;
 }
 
-/* HALFTONE DOT PATTERN OVERLAY FROM PALETTE */
+/* HALFTONE DOT PATTERN OVERLAY FROM PALETTE (contained to banner bounds) */
 .halftone-overlay {
     position: absolute;
     top: 0;
@@ -203,6 +267,7 @@ body {
     width: 45%;
     z-index: 2;
     pointer-events: none;
+    overflow: hidden;
     background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
     background-size: 14px 14px;
     opacity: 0.15;
@@ -210,7 +275,7 @@ body {
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 100%);
 }
 
-/* PARTIAL BACKGROUND IMAGE & FADE OVERLAY */
+/* PARTIAL BACKGROUND IMAGE & FADE OVERLAY (contained to banner bounds) */
 .banner-bg-wrapper {
     position: absolute;
     top: 0;
@@ -247,41 +312,43 @@ body {
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(90deg,
-        var(--banner-bg) 0%,
-        var(--banner-bg) 35%,
-        rgba(235, 234, 232, 0.7) 65%,
-        transparent 100%);
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
+        linear-gradient(90deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
     transition: background 0.4s ease;
 }
 
 .banner-bg-wrapper.left-side ~ .banner-fade-mask {
-    background: linear-gradient(270deg,
-        var(--banner-bg) 0%,
-        var(--banner-bg) 35%,
-        rgba(235, 234, 232, 0.7) 65%,
-        transparent 100%);
+    background:
+        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
+        linear-gradient(270deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
 }
 
-/* AMBIENT GLOW */
+/* AMBIENT SIDE GLOW (spills vertically past top/bottom borders into adjacent spacers & sections) */
 .banner-glow {
     position: absolute;
-    width: 320px;
-    height: 320px;
-    background: var(--glow-color);
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, var(--glow-color) 0%, var(--glow-fade) 72%);
     filter: blur(80px);
     border-radius: 50%;
     pointer-events: none;
-    z-index: 2;
-    top: -80px;
-    left: -40px;
+    z-index: 3;
+    top: -160px;
+    left: -120px;
     transition: background 0.4s ease;
+}
+
+.impact-banner[data-banner-align="right"] .banner-glow {
+    left: auto;
+    right: -120px;
 }
 
 /* CONTENT LAYER */
 .banner-content {
     position: relative;
-    z-index: 3;
+    z-index: 4;
     padding-block: 2.5rem;
 }
 
@@ -405,10 +472,12 @@ body {
 }
 
 .impact-banner[data-banner-align="right"] .banner-fade-mask {
-    background: linear-gradient(270deg, var(--banner-bg) 0%, var(--banner-bg) 35%, rgba(235, 234, 232, 0.7) 65%, transparent 100%);
+    background:
+        linear-gradient(180deg, var(--banner-bg) 0%, transparent 18%, transparent 82%, var(--banner-bg) 100%),
+        linear-gradient(270deg, var(--banner-bg) 0%, var(--banner-bg) 35%, var(--fade-mid) 65%, transparent 100%);
 }
 
-/* Sticky Pinning Overrides */
+/* Sticky Pinning Overrides (Bootstrap 5 .sticky-top compatible) */
 #traitBanner {
     overflow: visible !important;
     position: relative;
@@ -425,14 +494,22 @@ body {
 
 #traitBanner .banner-bg-wrapper,
 #traitBanner .halftone-overlay,
-#traitBanner .banner-fade-mask,
-#traitBanner .banner-glow {
+#traitBanner .banner-fade-mask {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
+}
+
+#traitBanner .banner-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -160px;
+    left: -120px;
+    overflow: visible;
 }
 
 /* Base transition */
@@ -462,7 +539,7 @@ body {
     opacity: 0;
 }
 
-/* Responsive Breakpoints */
+/* Responsive Breakpoints (Bootstrap 5 lg breakpoint: 991.98px) */
 @media (max-width: 991.98px) {
     .banner-bg-wrapper {
         width: 100% !important;
@@ -596,4 +673,49 @@ body {
 .interactive-float-card:hover .card-link-btn {
     background: var(--text-heading);
     color: var(--badge-bg);
+}
+
+/* Gradient Spacers */
+.banner-gradient-spacer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    pointer-events: none;
+    background: transparent;
+    margin-block: -1px;
+}
+
+/* Lavender tint -> Regular / Light */
+.banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="light"] {
+    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-light));
+}
+
+/* Regular / Light -> Lavender tint */
+.banner-gradient-spacer[data-from-theme="light"][data-to-theme="lavender-tint"] {
+    background: linear-gradient(to bottom, var(--theme-light), var(--theme-lavender));
+}
+
+/* Regular / Light -> Deep plum */
+.banner-gradient-spacer[data-from-theme="light"][data-to-theme="deep-plum"] {
+    background: linear-gradient(to bottom, var(--theme-light), var(--theme-plum));
+}
+
+/* Deep plum -> Regular / Light */
+.banner-gradient-spacer[data-from-theme="deep-plum"][data-to-theme="light"] {
+    background: linear-gradient(to bottom, var(--theme-plum), var(--theme-light));
+}
+
+/* Deep plum -> Lavender tint */
+.banner-gradient-spacer[data-from-theme="deep-plum"][data-to-theme="lavender-tint"] {
+    background: linear-gradient(to bottom, var(--theme-plum), var(--theme-lavender));
+}
+
+/* Lavender tint -> Deep plum */
+.banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="deep-plum"] {
+    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-plum));
+}
+
+/* Deep plum -> Footer */
+.banner-gradient-spacer[data-from-theme="deep-plum"][data-to-theme="footer"] {
+    background: linear-gradient(to bottom, var(--theme-plum), var(--theme-footer));
 }
