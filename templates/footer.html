@@ -11,9 +11,17 @@
                 <img src="static/footer-logo.png" class="bi me-2" height="50">
             </a>
             <ul class="nav nav-pills col-md-7 justify-content-end pt-3">
-                {% for func, name in pages %}
-                <li class="nav-item"><a href="{{ url_for(func) }}" class="nav-link px-2 text-body-secondary">{{ name
-                    }}</a></li>
+                {% for page in pages %}
+                    {% if page|length == 3 %}
+                        {% for sub_func, sub_name in page[2] %}
+                        <li class="nav-item"><a href="{{ url_for(sub_func) }}" class="nav-link px-2 text-body-secondary">{{
+                            sub_name }}</a></li>
+                        {% endfor %}
+                    {% else %}
+                        {% set func, name = page %}
+                        <li class="nav-item"><a href="{{ url_for(func) }}" class="nav-link px-2 text-body-secondary">{{ name
+                            }}</a></li>
+                    {% endif %}
                 {% endfor %}
                 <li class="nav-item">
                     <a href="mailto:info@issai.ca" class="nav-link text-body-secondary px-2">Contact Us <img
