@@ -125,6 +125,7 @@
             width: 100%;
             height: 220px;
             object-fit: cover;
+            object-position: center 20%;
             background-color: #e9ecef;
             display: flex;
             align-items: center;
@@ -141,60 +142,6 @@
         .placeholder-img-wrap:hover .placeholder-img {
             transform: scale(1.04);
             border-color: #6B123A;
-        }
-
-        /* 5. Gallery Cards: Subtle Lift, Image Zoom & Caption Reveal */
-        .gallery-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 0.75rem;
-            border: 2px dashed #adb5bd;
-            background-color: #e9ecef;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-5px);
-            border-color: #6B123A;
-            box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14);
-        }
-
-        .gallery-box {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-            color: #343a40;
-            font-weight: 500;
-            transition: transform 0.45s ease;
-        }
-
-        .gallery-card:hover .gallery-box {
-            transform: scale(1.06);
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 0.75rem 1rem;
-            background: rgba(107, 18, 58, 0.88);
-            color: #ffffff;
-            font-size: 0.9rem;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(100%);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .gallery-card:hover .gallery-caption {
-            opacity: 1;
-            transform: translateY(0);
         }
     </style>
 </head>
@@ -240,7 +187,7 @@
         </div>
     </div>
 
-    <!-- Bottom Section: Quotes + Extra Photo Gallery -->
+    <!-- Bottom Section: Quotes -->
     <div class="container px-4 py-5">
         <div class="row justify-content-center">
             <div class="col-xxl-8">
@@ -250,10 +197,9 @@
                 <div class="row align-items-center g-4 mb-5">
                     <div class="col-md-5 scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Swap this div with: <img src="static/your-image-1.jpg" alt="PRIME Mentee" class="img-fluid w-100 placeholder-img p-0 border-0"> -->
-                            <div class="placeholder-img">
-                                <span>Photo 1: Mentee Research</span>
-                            </div>
+                            <img src="static/vani.jpg"
+                                 alt="Vani, PRIME mentee"
+                                 class="img-fluid w-100 placeholder-img p-0 border-0">
                         </div>
                     </div>
                     <div class="col-md-7 scroll-right">
@@ -266,13 +212,12 @@
                 </div>
 
                 <!-- Row 2: Cece's Quote (Verbatim) -->
-                <div class="row align-items-center g-4 flex-md-row-reverse mb-5">
+                <div class="row align-items-center g-4 flex-md-row-reverse">
                     <div class="col-md-5 scroll-right">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Swap this div with: <img src="static/your-image-2.jpg" alt="PRIME Mentor" class="img-fluid w-100 placeholder-img p-0 border-0"> -->
-                            <div class="placeholder-img">
-                                <span>Photo 2: Mentorship Session</span>
-                            </div>
+                            <img src="static/Cece Henderson.jpg"
+                                 alt="Cece Henderson, PRIME mentor"
+                                 class="img-fluid w-100 placeholder-img p-0 border-0">
                         </div>
                     </div>
                     <div class="col-md-7 scroll-left">
@@ -282,34 +227,6 @@
                                 school: to one day get to be a faculty member and work on math projects that I love with students as
                                 hardworking and curious as my mentees."</p>
                             <p class="mb-0 fw-bold magenta">— Cece, mentor</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Extra Photo Grid with Hover Zoom, Lift & Caption Reveal -->
-                <div class="pt-3 scroll-reveal">
-                    <h3 class="h4 fw-bold text-center mb-4 magenta">Moments in PRIME</h3>
-                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
-                        <div class="col">
-                            <div class="gallery-card">
-                                <!-- Swap this div with: <img src="static/photo-3.jpg" alt="PRIME Highlight 3" class="gallery-box p-0"> -->
-                                <div class="gallery-box">Photo 3</div>
-                                <div class="gallery-caption">Placeholder caption: Research team working together</div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="gallery-card">
-                                <!-- Swap this div with: <img src="static/photo-4.jpg" alt="PRIME Highlight 4" class="gallery-box p-0"> -->
-                                <div class="gallery-box">Photo 4</div>
-                                <div class="gallery-caption">Placeholder caption: Weekly mentorship check-in</div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="gallery-card">
-                                <!-- Swap this div with: <img src="static/photo-5.jpg" alt="PRIME Highlight 5" class="gallery-box p-0"> -->
-                                <div class="gallery-box">Photo 5</div>
-                                <div class="gallery-caption">Placeholder caption: Presenting project findings</div>
-                            </div>
                         </div>
                     </div>
                 </div>

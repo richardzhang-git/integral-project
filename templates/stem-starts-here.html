@@ -11,6 +11,14 @@
             background: linear-gradient(180deg, #ffffff 0%, #faf3f6 45%, #f3e4eb 100%);
         }
 
+        /* Hero background sizing & fallback safeguard */
+        .stem-hero {
+            min-height: 55vh;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+
         /* Hero Entrance Animations */
         @keyframes stem-hero-fade-up {
             from {
@@ -29,11 +37,6 @@
 
         .stem-hero-animate-delay {
             animation: stem-hero-fade-up 0.9s ease-out 0.2s both;
-        }
-
-        /* Placeholder hero background until final image is added */
-        .stem-hero-placeholder {
-            background: linear-gradient(135deg, #4a0b28 0%, #6B123A 55%, #86194A 100%);
         }
 
         /* Scroll-Driven Reveal Animations */
@@ -143,24 +146,24 @@
             padding: 1rem;
             color: #343a40;
             font-weight: 500;
-            border: 2px dashed #adb5bd;
             border-radius: 0.75rem;
-            transition: transform 0.4s ease, border-color 0.3s ease;
+            transition: transform 0.4s ease;
         }
 
         .placeholder-img-wrap:hover .placeholder-img {
             transform: scale(1.04);
-            border-color: #6B123A;
         }
     </style>
 </head>
 <body>
 {% include "nav-bar.html" %}
 
-<!-- Hero Section (TODO: Replace .stem-hero-placeholder with your final background image) -->
-<header class="hero-section stem-hero-placeholder d-flex align-items-center justify-content-center text-center text-white">
+<!-- Hero Section -->
+<header class="hero-section stem-hero d-flex align-items-center justify-content-center text-center text-white"
+        style="background-image: url('/static/IMG_6593.jpeg') !important;">
     <div class="hero-overlay"></div>
     <div class="container position-relative z-1">
+        <img src="/static/IMG_6593.jpg" alt="test" style="max-height: 150px; position: relative; z-index: 2;">
         <h1 class="display-1 fw-bold stem-hero-animate">STEM Starts Here</h1>
         <p class="lead stem-hero-animate-delay fw-normal">
             <strong class="fw-bold">C</strong>elebrating <strong class="fw-bold">W</strong>aterloo <strong class="fw-bold">R</strong>egion <strong class="fw-bold">I</strong>nnovators
@@ -185,7 +188,7 @@
                     </div>
                     <div class="col-10 col-sm-8 col-lg-5 mx-auto stem-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 1: Swap with <img src="static/stem-photo-1.jpg" alt="STEM Starts Here booth" class="img-fluid w-100 placeholder-img p-0 border-0"> -->
+                            <!-- Photo 1: Swap with <img src="/static/stem-photo-1.jpg" alt="STEM Starts Here booth" class="img-fluid w-100 placeholder-img p-0"> -->
                             <div class="placeholder-img">
                                 <span>Photo 1: Event Overview / Booth</span>
                             </div>
@@ -254,7 +257,7 @@
                     </div>
                     <div class="col-md-5 stem-scroll-right">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 2: Swap with <img src="static/stem-photo-2.jpg" alt="Hands-on STEM activity" class="img-fluid w-100 placeholder-img p-0 border-0"> -->
+                            <!-- Photo 2: Swap with <img src="/static/stem-photo-2.jpg" alt="Hands-on STEM activity" class="img-fluid w-100 placeholder-img p-0"> -->
                             <div class="placeholder-img">
                                 <span>Photo 2: Hands-On Activity</span>
                             </div>
@@ -283,7 +286,7 @@
                     </div>
                     <div class="col-md-5 stem-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
-                            <!-- Photo 3: Swap with <img src="static/stem-photo-3.jpg" alt="Community families at STEM event" class="img-fluid w-100 placeholder-img p-0 border-0"> -->
+                            <!-- Photo 3: Swap with <img src="/static/stem-photo-3.jpg" alt="Community families at STEM event" class="img-fluid w-100 placeholder-img p-0"> -->
                             <div class="placeholder-img">
                                 <span>Photo 3: Families &amp; Community</span>
                             </div>
