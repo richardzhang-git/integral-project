@@ -2,71 +2,110 @@
 <html lang="en">
 <head>
     {% include "header.html" %}
-    <title>Sponsorships</title>
+    <title>Sponsorships | INTEGRAL</title>
+    <style>
+        /* Smooth Scroll-Driven Fade-in Animation matching the NYC page */
+        @keyframes scroll-fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-reveal {
+            animation: scroll-fade-in linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 35%;
+        }
+
+        /* Section Header Row Styling */
+        .section-header-row {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #6B123A;
+            border-bottom: 2px solid #6B123A;
+        }
+
+        /* Custom checkmark color */
+        .bi-check-lg {
+            color: #6B123A;
+        }
+    </style>
 </head>
 <body>
 {% include "nav-bar.html" %}
-<div class="container py-4">
-    <header>
-        <div class="sponsors p-3 pb-md-5 mx-auto text-center">
-            <h1 class="display-4 fw-bold magenta">Sponsorships</h1>
-        </div>
-    </header>
+
+<!-- Hero Header Matching NYC Conference Theme -->
+<header class="hero-section d-flex align-items-center justify-content-center text-center text-white"
+        style="background-image: url(static/nyc-finance-panel.jpg);">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1">
+        <h1 class="display-1 fw-bold">Sponsorships</h1>
+        <p class="lead">Partner with INTEGRAL and Support Student Career Pathways</p>
+    </div>
+</header>
+
+<div class="container py-5">
     <main>
-        <div class="row row-cols-1 row-cols-md-4 g-4 mb-5 text-center">
+        <!-- Pricing Cards Section -->
+        <div class="row row-cols-1 row-cols-md-4 g-4 mb-5 text-center scroll-reveal">
             <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #e6e6e6;">
-                    <div class="card-header py-3" style="background-color: #cccccc;"><h4 class="my-0 fw-normal"
-                                                                                         style="color: #222222;">
-                        Platinum</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #222222;">
-                        $12000<small
-                            class="text-body-secondary fw-light"></small></h1>
+                <div class="card mb-4 rounded-3 shadow-sm border-0" style="background-color: #e6e6e6;">
+                    <div class="card-header py-3" style="background-color: #cccccc;">
+                        <h4 class="my-0 fw-bold" style="color: #222222;">Platinum</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title fw-bold" style="color: #222222;">$12,000</h1>
                     </div>
                 </div>
             </div>
             <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #e6d19c;">
-                    <div class="card-header py-3" style="background-color: #d8be7c;"><h4 class="my-0 fw-normal"
-                                                                                         style="color: #4a3400;">
-                        Gold</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #4a3400;">$6000<small
-                            class="text-body-secondary fw-light"></small></h1>
+                <div class="card mb-4 rounded-3 shadow-sm border-0" style="background-color: #e6d19c;">
+                    <div class="card-header py-3" style="background-color: #d8be7c;">
+                        <h4 class="my-0 fw-bold" style="color: #4a3400;">Gold</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title fw-bold" style="color: #4a3400;">$6,000</h1>
                     </div>
                 </div>
             </div>
             <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #cfd3d4;">
-                    <div class="card-header py-3" style="background-color: #aeb3b5;"><h4 class="my-0 fw-normal"
-                                                                                         style="color: #2c3134;">
-                        Silver</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #2c3134;">$3000<small
-                            class="text-body-secondary fw-light"></small></h1>
+                <div class="card mb-4 rounded-3 shadow-sm border-0" style="background-color: #cfd3d4;">
+                    <div class="card-header py-3" style="background-color: #aeb3b5;">
+                        <h4 class="my-0 fw-bold" style="color: #2c3134;">Silver</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title fw-bold" style="color: #2c3134;">$3,000</h1>
                     </div>
                 </div>
             </div>
             <div class="col">
-                <div class="card mb-4 rounded-3 shadow-sm" style="background-color: #d1ab93;">
-                    <div class="card-header py-3" style="background-color: #b88a70;"><h4 class="my-0 fw-normal"
-                                                                                         style="color: #4a2412;">
-                        Bronze</h4></div>
-                    <div class="card-body"><h1 class="card-title pricing-card-title" style="color: #4a2412;">$1000<small
-                            class="text-body-secondary fw-light"></small></h1>
+                <div class="card mb-4 rounded-3 shadow-sm border-0" style="background-color: #d1ab93;">
+                    <div class="card-header py-3" style="background-color: #b88a70;">
+                        <h4 class="my-0 fw-bold" style="color: #4a2412;">Bronze</h4>
+                    </div>
+                    <div class="card-body">
+                        <h1 class="card-title pricing-card-title fw-bold" style="color: #4a2412;">$1,000</h1>
                     </div>
                 </div>
             </div>
         </div>
 
-        <h2 class="display-6 text-center mb-4">Comparing Sponsors</h2>
-        <div class="table-responsive">
+        <!-- Comparison Table Section -->
+        <h2 class="display-6 text-center mb-4 fw-bold magenta scroll-reveal">Comparing Sponsors</h2>
+        <div class="table-responsive scroll-reveal">
             <table class="table text-center align-middle">
                 <thead>
                 <tr class="borderless-row">
                     <th style="width: 40%;"></th>
-                    <th style="width: 15%;">Platinum</th>
-                    <th style="width: 15%;">Gold</th>
-                    <th style="width: 15%;">Silver</th>
-                    <th style="width: 15%;">Bronze</th>
+                    <th style="width: 15%;" class="fw-bold">Platinum</th>
+                    <th style="width: 15%;" class="fw-bold">Gold</th>
+                    <th style="width: 15%;" class="fw-bold">Silver</th>
+                    <th style="width: 15%;" class="fw-bold">Bronze</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -291,8 +330,16 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- NYC Sponsorship Tier Callout Note -->
+        <div class="mt-4 p-3 rounded shadow-sm scroll-reveal" style="background-color: #f8f9fa; border-left: 5px solid #6B123A;">
+            <p class="mb-0 text-dark lead" style="font-size: 1rem;">
+                * A corporation may choose to <strong>only support the NYC conference</strong> at one of the following sponsorship levels: <strong>Platinum ($6,000)</strong>, <strong>Gold ($3,000)</strong>, or <strong>Silver ($1,500)</strong>.
+            </p>
+        </div>
     </main>
 </div>
+
 {% include "footer.html" %}
 </body>
 </html>
