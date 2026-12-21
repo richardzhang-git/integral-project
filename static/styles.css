@@ -9,7 +9,7 @@
 
     /* Exact Theme Background Colors */
     --theme-light: #EBEAE8;
-    --theme-lavender: #D7D6E6;
+    --theme-lavender: #D7D7E6;
     --theme-plum: #542742;
     --theme-footer: #F8F9FB;
 
@@ -375,6 +375,61 @@ body {
         );
 }
 
+/* Soften bottom edge of Banner 1 into transition spacer */
+.impact-banner[data-banner-theme="lavender-tint"] .banner-fade-mask {
+    background:
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            transparent 20%,
+            transparent 72%,
+            var(--banner-bg) 100%
+        ),
+        linear-gradient(
+            270deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+}
+
+/* Clean seam between #pillars (light) and #traitBanner (light) */
+#pillars .banner-fade-mask {
+    background:
+        linear-gradient(
+            180deg,
+            var(--theme-light) 0%,
+            transparent 22%,
+            transparent 72%,
+            var(--theme-light) 100%
+        ),
+        linear-gradient(
+            90deg,
+            var(--theme-light) 0%,
+            var(--theme-light) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+}
+
+#pillars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -65px;
+    height: 130px;
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(235, 234, 232, 0) 0%,
+        rgba(235, 234, 232, 0.85) 45%,
+        rgba(235, 234, 232, 0) 100%
+    );
+}
+
 /* AMBIENT CIRCULAR GLOW */
 .banner-glow {
     position: absolute;
@@ -613,7 +668,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    overflow: clip;
+    overflow: visible;
     pointer-events: none;
     z-index: 4;
     --glow-progress: 0;
@@ -719,6 +774,22 @@ body {
                scale(calc(0.92 + var(--orb-progress) * 0.16));
 }
 
+#traitBanner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 110px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(235, 234, 232, 0.85) 0%,
+        rgba(235, 234, 232, 0) 100%
+    );
+}
+
 #traitBanner::after {
     content: "";
     position: absolute;
@@ -726,12 +797,12 @@ body {
     right: 0;
     bottom: 0;
     height: 180px;
-    z-index: 5;
+    z-index: 3;
     pointer-events: none;
     background: linear-gradient(
         to bottom,
-        transparent 0%,
-        var(--theme-lavender) 100%
+        rgba(215, 215, 230, 0) 0%,
+        rgba(215, 215, 230, 0.85) 100%
     );
 }
 
@@ -747,8 +818,8 @@ body {
 }
 
 #traitBanner .stat-glass-box {
-    margin-left: 0;
-    margin-right: auto;
+    margin-left: auto;
+    margin-right: 0;
     padding: 1.35rem 1.5rem;
 }
 
@@ -769,7 +840,7 @@ body {
 }
 
 .trait-stack-card {
-    width: 100%;
+    width: 75%;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -997,14 +1068,19 @@ body {
     width: 100%;
     pointer-events: none;
     background: transparent;
-    margin-top: -12px;
-    margin-bottom: -12px;
-    padding-block: 12px;
+    margin: 0;
+    padding: 0;
 }
 
 /* Lavender tint -> Regular / Light */
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="light"] {
-    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-light));
+    height: 160px !important;
+    background: linear-gradient(
+        to bottom,
+        #D7D7E6 0%,
+        #E1E0EA 50%,
+        #EBEAE8 100%
+    );
 }
 
 /* Regular / Light -> Lavender tint */
@@ -1039,9 +1115,6 @@ body {
 
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="footer"] {
     height: 220px !important;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-block: 0;
     background: linear-gradient(
         to bottom,
         var(--theme-lavender) 0%,
@@ -1056,20 +1129,66 @@ body {
 }
 
 .btn-primary {
-            display: inline-block;
-            background-color: #6B123A;
-            color: #ffffff;
-            font-weight: 600;
-            padding: 0.65rem 1.4rem;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-            border: 0px !important;
-        }
+    display: inline-block;
+    background-color: #6B123A;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    border: 0px !important;
+}
 
-        .btn-primary:hover {
-            background-color: #4a0b28;
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 0.5rem 1rem rgba(107, 18, 58, 0.22);
-        }
+.btn-primary:hover {
+    background-color: #4a0b28;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(107, 18, 58, 0.22);
+}
+
+/* Sticky Left Column Image Styled Like Impact Banners (Feathered Into Glow & Dots) */
+.sticky-feature-media {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-height: 300px;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.sticky-feature-img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.05) brightness(0.95);
+    transition: transform 0.8s ease;
+    -webkit-mask-image: radial-gradient(
+        ellipse 62% 58% at 50% 50%,
+        #000 35%,
+        rgba(0, 0, 0, 0.55) 68%,
+        transparent 100%
+    );
+    mask-image: radial-gradient(
+        ellipse 62% 58% at 50% 50%,
+        #000 35%,
+        rgba(0, 0, 0, 0.55) 68%,
+        transparent 100%
+    );
+}
+
+.sticky-feature-media:hover .sticky-feature-img {
+    transform: scale(1.04);
+}
+
+@media (max-width: 991.98px) {
+    .sticky-feature-media,
+    .sticky-feature-img {
+        max-height: 190px;
+        height: 190px;
+    }
+}
