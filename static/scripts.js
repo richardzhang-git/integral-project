@@ -11,6 +11,7 @@
     const traitThemeBg = document.getElementById("traitThemeBg");
     const traitFadeMask = document.getElementById("traitFadeMask");
     const traitGlowLayer = document.getElementById("traitGlowLayer");
+    const glowOrbs = Array.from(document.querySelectorAll(".trait-glow-orb"));
     const traitStack = document.getElementById("traitStack");
     const traitCards = Array.from(document.querySelectorAll(".trait-stack-card"));
 
@@ -45,6 +46,22 @@
         });
     }
 
+    function updateIndividualOrbs(viewportHeight) {
+        if (!glowOrbs.length) return;
+
+        // Starts fading in when orb top enters bottom 15% of viewport,
+        // reaches 1.0 by the time orb top rises to 55% down the viewport
+        const enterStart = viewportHeight * 1.15;
+        const enterEnd = viewportHeight * 0.55;
+        const span = Math.max(1, enterStart - enterEnd);
+
+        glowOrbs.forEach((orb) => {
+            const rect = orb.getBoundingClientRect();
+            const orbProgress = clamp01((enterStart - rect.top) / span);
+            orb.style.setProperty("--orb-progress", orbProgress.toFixed(3));
+        });
+    }
+
     function updateTraitThemeBlend() {
         if (!traitBanner) return;
 
@@ -72,6 +89,9 @@
             const glowProgress = clamp01(progress / 0.85);
             traitGlowLayer.style.setProperty("--glow-progress", glowProgress.toFixed(3));
         }
+
+        updateIndividualOrbs(viewportHeight);
+
         if (traitStack) {
             // Gently drift the 4-card stack slightly upward as user scrolls (from +28px to -44px)
             const shiftY = lerp(28, -44, progress);
