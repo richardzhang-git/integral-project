@@ -425,8 +425,8 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
-    border-radius: 4px;
+    padding: 5px 14px;
+    border-radius: 999px;
     background: var(--badge-bg);
     color: var(--badge-text);
     border: 1px solid var(--badge-border);
@@ -472,8 +472,8 @@ body {
     border: none;
     font-weight: 600;
     font-size: 0.9rem;
-    padding: 9px 22px;
-    border-radius: 6px;
+    padding: 10px 24px;
+    border-radius: 999px;
     box-shadow: 0 6px 18px -3px var(--glow-color);
     transition: all 0.3s ease;
     text-decoration: none;
@@ -490,13 +490,13 @@ body {
 }
 
 .btn-outline-banner {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.45);
     color: var(--text-heading);
     border: 1px solid var(--card-border);
     font-weight: 600;
     font-size: 0.9rem;
-    padding: 9px 20px;
-    border-radius: 6px;
+    padding: 10px 22px;
+    border-radius: 999px;
     transition: all 0.3s ease;
     text-decoration: none;
 }
@@ -513,9 +513,9 @@ body {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--card-border);
-    border-radius: 8px;
-    padding: 1.1rem 1.35rem;
-    box-shadow: 0 8px 24px rgba(45, 16, 34, 0.08);
+    border-radius: 18px;
+    padding: 1.2rem 1.45rem;
+    box-shadow: 0 10px 28px rgba(45, 16, 34, 0.08);
 }
 
 /* TOOLBAR */
@@ -565,10 +565,37 @@ body {
 #traitBanner .sticky-top {
     position: sticky !important;
     top: 0 !important;
-    height: 100vh !important;
+    min-height: 100vh !important;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     z-index: 10;
+}
+
+#traitBanner .stat-glass-box {
+    margin-left: 0;
+    margin-right: auto;
+    padding: 1.5rem;
+}
+
+.trait-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    border-radius: 18px;
+    margin-left: 0;
+}
+
+.trait-icon-wrapper img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
 }
 
 #traitBanner .banner-bg-wrapper,
@@ -829,7 +856,25 @@ body {
     background: linear-gradient(to bottom, var(--theme-plum), var(--theme-footer));
 }
 
+.banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="footer"] {
+    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-footer));
+}
+
 .top-spacer {
     height: 100px;
     background-color: var(--theme-lavender);
+}
+
+.trait-icon-wrapper {
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+@media (max-width: 991.98px) {
+    .trait-icon-wrapper {
+        width: 72px !important;
+        height: 72px !important;
+        margin-bottom: 0.5rem;
+    }
 }

@@ -1,176 +1,192 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const traits = [
-        { badge: "01 / 04", title: "Leverage AI Tools", desc: "Go beyond the hype. Apply ethical, practical AI to streamline your workflow and tackle complex academic challenges." },
-        { badge: "02 / 04", title: "Expand Your Network", desc: "Connect with peers, mentors, and industry leaders across universities who share your drive for responsible innovation." },
-        { badge: "03 / 04", title: "Build Communities", desc: "Collaborate on student-led initiatives that foster belonging and turn shared ideas into lasting campus impact." },
-        { badge: "04 / 04", title: "Advance Research", desc: "Accelerate discovery by combining human curiosity with responsible AI to elevate the quality and reach of your work." }
+(() => {
+    "use strict";
+
+    const TRAITS = [
+        {
+            badge: "01 / 04",
+            title: "Leverage AI Tools",
+            desc: "Use responsible AI tools to support academic excellence and student-led projects.",
+            icon: "static/ai-tools.svg"
+        },
+        {
+            badge: "02 / 04",
+            title: "Expand Network",
+            desc: "Connect with peers, mentors, and professionals.",
+            icon: "static/expand-network.svg"
+        },
+        {
+            badge: "03 / 04",
+            title: "Build Communities",
+            desc: "Strengthen the university community through belonging.",
+            icon: "static/community-building.svg"
+        },
+        {
+            badge: "04 / 04",
+            title: "Advance Research",
+            desc: "Drive academic excellence with ethical innovation.",
+            icon: "static/research.svg"
+        }
     ];
 
-    const banner = document.getElementById('traitBanner');
-    const cardEl = document.getElementById('singleTraitCard');
-    const badgeEl = document.getElementById('traitBadge');
-    const titleEl = document.getElementById('traitTitle');
-    const descEl = document.getElementById('traitDesc');
-    const themeBgEl = document.getElementById('traitThemeBg');
-    const fadeMaskEl = document.getElementById('traitFadeMask');
+    const THEME_RGB = {
+        light: [235, 234, 232],       // #EBEAE8
+        lavender: [215, 214, 230],    // #D7D6E6
+        plum: [84, 39, 66]            // #542742
+    };
 
-    if (!banner || !titleEl) return;
+    const traitBanner = document.getElementById("traitBanner");
+    const traitThemeBg = document.getElementById("traitThemeBg");
+    const traitFadeMask = document.getElementById("traitFadeMask");
+    const singleTraitCard = document.getElementById("singleTraitCard");
+    const traitBadge = document.getElementById("traitBadge");
+    const traitTitle = document.getElementById("traitTitle");
+    const traitDesc = document.getElementById("traitDesc");
+    const traitIcon = document.getElementById("traitIcon");
+
+    let activeTraitIndex = -1;
+    let swapTimeoutId = null;
+    let rafId = null;
+
+    function clamp01(value) {
+        return Math.max(0, Math.min(1, value));
+    }
 
     function lerp(start, end, t) {
-        return Math.round(start + (end - start) * t);
+        return start + (end - start) * t;
     }
 
-    function updateTraitThemeBlend(progress) {
-        if (!themeBgEl || !fadeMaskEl) return;
-
-        // First 1/4 (0.0 -> 0.25) transitions from light (#EBEAE8) to lavender-tint (#D7D6E6)
-        const blendT = Math.max(0, Math.min(1, progress / 0.25));
-
-        const r = lerp(235, 215, blendT);
-        const g = lerp(234, 214, blendT);
-        const b = lerp(232, 230, blendT);
-
-        const solidColor = `rgb(${r}, ${g}, ${b})`;
-        const midColor = `rgba(${r}, ${g}, ${b}, 0.72)`;
-
-        themeBgEl.style.background = solidColor;
-        fadeMaskEl.style.setProperty('--banner-bg', solidColor);
-        fadeMaskEl.style.setProperty('--fade-mid', midColor);
+    function lerpRgb(rgbA, rgbB, t) {
+        return [
+            Math.round(lerp(rgbA[0], rgbB[0], t)),
+            Math.round(lerp(rgbA[1], rgbB[1], t)),
+            Math.round(lerp(rgbA[2], rgbB[2], t))
+        ];
     }
 
-    let activeIndex = -1;
-    let lastScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    function renderTraitContent(index) {
+        const trait = TRAITS[index];
+        if (!trait) return;
 
-    function updateSingleTraitOnScroll() {
-        const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const isScrollingDown = currentScrollTop > lastScrollTop;
-        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+        if (traitBadge) traitBadge.textContent = trait.badge;
+        if (traitTitle) traitTitle.textContent = trait.title;
+        if (traitDesc) traitDesc.textContent = trait.desc;
+        if (traitIcon) {
+            traitIcon.src = trait.icon;
+            traitIcon.alt = `${trait.title} icon`;
+        }
+    }
 
-        const rect = banner.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
+    function setTraitIndex(nextIndex, direction = "down") {
+        const boundedIndex = Math.max(0, Math.min(TRAITS.length - 1, nextIndex));
+        if (boundedIndex === activeTraitIndex) return;
 
-        const totalDistance = rect.height - windowHeight;
-        if (totalDistance <= 0) return;
+        const prevIndex = activeTraitIndex;
+        activeTraitIndex = boundedIndex;
 
-        const scrolled = -rect.top;
-        let progress = scrolled / totalDistance;
-        progress = Math.max(0, Math.min(1, progress));
+        if (!singleTraitCard || prevIndex === -1) {
+            renderTraitContent(boundedIndex);
+            return;
+        }
 
-        updateTraitThemeBlend(progress);
+        if (swapTimeoutId) {
+            window.clearTimeout(swapTimeoutId);
+            swapTimeoutId = null;
+        }
 
-        const index = Math.min(
-            Math.floor(progress * traits.length),
-            traits.length - 1
+        const outClass = direction === "up" ? "slide-out-down" : "slide-out-up";
+        const inClass = direction === "up" ? "slide-in-from-top" : "slide-in-from-bottom";
+
+        singleTraitCard.classList.remove(
+            "slide-out-up",
+            "slide-out-down",
+            "slide-in-from-top",
+            "slide-in-from-bottom"
         );
+        singleTraitCard.classList.add(outClass);
 
-        if (index !== activeIndex) {
-            activeIndex = index;
+        swapTimeoutId = window.setTimeout(() => {
+            renderTraitContent(boundedIndex);
+            singleTraitCard.classList.remove(outClass);
+            singleTraitCard.classList.add(inClass);
 
-            // Choose exit class based on scroll direction
-            const slideOutClass = isScrollingDown ? 'slide-out-up' : 'slide-out-down';
-            // Choose entry class based on scroll direction
-            const slideInClass = isScrollingDown ? 'slide-in-from-bottom' : 'slide-in-from-top';
+            // Force reflow before settling into resting state
+            void singleTraitCard.offsetWidth;
 
-            cardEl.classList.add(slideOutClass);
-
-            setTimeout(() => {
-                badgeEl.textContent = traits[activeIndex].badge;
-                titleEl.textContent = traits[activeIndex].title;
-                descEl.textContent = traits[activeIndex].desc;
-
-                cardEl.classList.remove(slideOutClass);
-                cardEl.classList.add(slideInClass);
-
-                setTimeout(() => {
-                    cardEl.classList.remove(slideInClass);
-                }, 50);
-            }, 180);
-        }
+            singleTraitCard.classList.remove(inClass);
+            swapTimeoutId = null;
+        }, 120);
     }
 
-    let ticking = false;
-    window.addEventListener('scroll', function () {
-        if (!ticking) {
-            window.requestAnimationFrame(function () {
-                updateSingleTraitOnScroll();
-                ticking = false;
-            });
-            ticking = true;
+    function updateTraitThemeBlend() {
+        if (!traitBanner) return;
+
+        const rect = traitBanner.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const scrollableDistance = Math.max(1, rect.height - viewportHeight);
+
+        // Progress from 0 as top of #traitBanner reaches top of viewport to 1 at bottom of sticky range
+        const progress = clamp01(-rect.top / scrollableDistance);
+
+        // Blend from light (#EBEAE8) across first 25% of scroll into lavender-tint (#D7D6E6)
+        const blendT = clamp01(progress / 0.25);
+        const blendedRgb = lerpRgb(THEME_RGB.light, THEME_RGB.lavender, blendT);
+        const bgCss = `rgb(${blendedRgb[0]}, ${blendedRgb[1]}, ${blendedRgb[2]})`;
+        const fadeMidCss = `rgba(${blendedRgb[0]}, ${blendedRgb[1]}, ${blendedRgb[2]}, 0.72)`;
+
+        if (traitThemeBg) {
+            traitThemeBg.style.background = bgCss;
         }
-    }, { passive: true });
-
-    updateSingleTraitOnScroll();
-});
-
-document.addEventListener('DOMContentLoaded', function () {
-    // Feature Matrix Data Payload
-    const matrixData = [
-        {
-            badge: "Active Node: 01",
-            icon: "fa-microchip",
-            title: "Neural Core Sync",
-            desc: "Autonomous load balancing algorithms distribute data compute cycles dynamically across high-availability clusters.",
-            status: "System Operational",
-            metricVal: "99.4%",
-            statNum: "14.2 GB/s"
-        },
-        {
-            badge: "Active Node: 02",
-            icon: "fa-shield-halved",
-            title: "Zero-Trust Shield",
-            desc: "End-to-end hardware-level encryption safeguards telemetry across edge points without performance throttling.",
-            status: "Shield Encrypted",
-            metricVal: "100%",
-            statNum: "0 Violations"
-        },
-        {
-            badge: "Active Node: 03",
-            icon: "fa-bolt",
-            title: "Edge Sync Gateway",
-            desc: "Low-latency regional routing delivers real-time asset hydration to clients worldwide instantly.",
-            status: "Ultra-Low Latency",
-            metricVal: "97.8%",
-            statNum: "1.4 ms Ping"
+        if (traitFadeMask) {
+            traitFadeMask.style.setProperty("--banner-bg", bgCss);
+            traitFadeMask.style.setProperty("--fade-mid", fadeMidCss);
         }
-    ];
 
-    const pillBtns = document.querySelectorAll('.matrix-pill-btn');
-    const badgeEl = document.getElementById('matrixBadge');
-    const iconEl = document.getElementById('matrixIcon');
-    const titleEl = document.getElementById('matrixTitle');
-    const descEl = document.getElementById('matrixDesc');
-    const statusEl = document.getElementById('matrixStatus');
-    const metricValEl = document.getElementById('matrixMetricVal');
-    const barEl = document.getElementById('matrixBar');
-    const statNumEl = document.getElementById('matrixStatNum');
-    const mainCard = document.querySelector('.floating-main-card');
+        // Map scroll progress into 4 trait slides
+        const traitIndex = Math.min(
+            TRAITS.length - 1,
+            Math.floor(progress * TRAITS.length)
+        );
+        const direction = traitIndex < activeTraitIndex ? "up" : "down";
+        setTraitIndex(traitIndex, direction);
+    }
 
-    if (pillBtns.length && mainCard) {
-        pillBtns.forEach((btn, idx) => {
-            btn.addEventListener('click', function () {
-                pillBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
+    function lockVisibleScrollElements() {
+        const elements = document.querySelectorAll(".scroll-reveal, .scroll-left, .scroll-right");
+        if (!elements.length) return;
 
-                // Smooth fade/slide transition out
-                mainCard.style.opacity = '0';
-                mainCard.style.transform = 'translateY(15px)';
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
-                setTimeout(() => {
-                    const data = matrixData[idx];
-                    badgeEl.textContent = data.badge;
-                    iconEl.className = `fa-solid ${data.icon}`;
-                    titleEl.textContent = data.title;
-                    descEl.textContent = data.desc;
-                    statusEl.textContent = data.status;
-                    metricValEl.textContent = data.metricVal;
-                    barEl.style.width = data.metricVal;
-                    statNumEl.textContent = data.statNum;
-
-                    // Smooth fade/slide transition in
-                    mainCard.style.opacity = '1';
-                    mainCard.style.transform = 'translateY(0)';
-                }, 200);
-            });
+        elements.forEach((el) => {
+            if (el.classList.contains("animation-locked")) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top < viewportHeight * 0.92 && rect.bottom > 0) {
+                el.classList.add("animation-locked");
+            }
         });
     }
-});
+
+    function onScrollOrResize() {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+            updateTraitThemeBlend();
+            lockVisibleScrollElements();
+            rafId = null;
+        });
+    }
+
+    function init() {
+        renderTraitContent(0);
+        activeTraitIndex = 0;
+        updateTraitThemeBlend();
+        lockVisibleScrollElements();
+
+        window.addEventListener("scroll", onScrollOrResize, { passive: true });
+        window.addEventListener("resize", onScrollOrResize, { passive: true });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+        init();
+    }
+})();
