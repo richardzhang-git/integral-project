@@ -28,7 +28,7 @@ def integral_connect():
 
 @app.route("/nyc-conference")
 def nyc_conference():
-    return render_template("integral-symposium.html", pages=PAGE_NAMES)
+    return render_template("nyc-conference.html", pages=PAGE_NAMES)
 
 @app.route("/stem-starts-here")
 def stem_starts_here():
