@@ -115,6 +115,107 @@ body {
     border-bottom: 0 !important;
 }
 
+/* Shared Framed Image & Caption Styles (NYC Reference Style) */
+.placeholder-img-wrap {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.placeholder-img-wrap:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.25rem rgba(107, 18, 58, 0.14);
+}
+
+.placeholder-img {
+    display: block;
+    width: 100%;
+    height: 380px; /* Increased height for larger impact banner images */
+    object-fit: cover;
+    object-position: center;
+    background-color: #e9ecef;
+    color: #343a40;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    transition: transform 0.4s ease;
+}
+
+.placeholder-img-wrap:hover .placeholder-img {
+    transform: scale(1.04);
+}
+
+.banner-media-stack {
+    position: relative;
+    width: 100%;
+    padding-bottom: 3rem;
+}
+
+.banner-media-stack .stat-glass-box {
+    position: absolute;
+    bottom: 0;
+    z-index: 5;
+    width: 85%;
+    max-width: 320px;
+}
+
+.banner-media-stack.overlap-right .stat-glass-box {
+    right: -1.5rem;
+}
+
+.banner-media-stack.overlap-left .stat-glass-box {
+    left: -1.5rem;
+}
+
+.nyc-gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #e9ecef;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nyc-gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14);
+}
+
+.nyc-gallery-box {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    color: #343a40;
+    font-weight: 500;
+    transition: transform 0.45s ease;
+}
+
+.nyc-gallery-card:hover .nyc-gallery-box {
+    transform: scale(1.06);
+}
+
+.nyc-gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1rem;
+    background: rgba(107, 18, 58, 0.9);
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nyc-gallery-card:hover .nyc-gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Hero & Scroll-Driven Animations */
 @keyframes hero-fade-up {
     from {
@@ -1147,38 +1248,30 @@ body {
     box-shadow: 0 0.5rem 1rem rgba(107, 18, 58, 0.22);
 }
 
-/* Sticky Left Column Image Styled Like Impact Banners (Feathered Into Glow & Dots) */
+/* Sticky Left Column Image Styled Like NYC Reference (Clean Rounded Card + Hover Lift/Zoom) */
 .sticky-feature-media {
     position: relative;
     z-index: 5;
     width: 100%;
-    max-height: 300px;
-    overflow: visible;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #e9ecef;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sticky-feature-media:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.25rem rgba(107, 18, 58, 0.14);
 }
 
 .sticky-feature-img {
     display: block;
     width: 100%;
-    height: 300px;
+    height: 320px;
     object-fit: cover;
     object-position: center;
-    filter: contrast(1.05) brightness(0.95);
-    transition: transform 0.8s ease;
-    -webkit-mask-image: radial-gradient(
-        ellipse 62% 58% at 50% 50%,
-        #000 35%,
-        rgba(0, 0, 0, 0.55) 68%,
-        transparent 100%
-    );
-    mask-image: radial-gradient(
-        ellipse 62% 58% at 50% 50%,
-        #000 35%,
-        rgba(0, 0, 0, 0.55) 68%,
-        transparent 100%
-    );
+    transition: transform 0.4s ease;
 }
 
 .sticky-feature-media:hover .sticky-feature-img {
@@ -1186,9 +1279,17 @@ body {
 }
 
 @media (max-width: 991.98px) {
-    .sticky-feature-media,
+    .banner-media-stack {
+        padding-bottom: 0;
+    }
+    .banner-media-stack .stat-glass-box {
+        position: static;
+        width: 100%;
+        max-width: none;
+        margin-top: -1.5rem;
+    }
+    .placeholder-img,
     .sticky-feature-img {
-        max-height: 190px;
-        height: 190px;
+        height: 240px;
     }
 }
