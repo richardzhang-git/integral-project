@@ -46,23 +46,32 @@
                     {% for page in pages %}
                         {% if page|length == 3 %}
                             {% set sub_endpoints = page[2] | map(attribute=0) | list %}
-                            <li class="nav-item dropdown">
-                                <a href="#"
-                                   role="button"
-                                   data-bs-toggle="dropdown"
-                                   aria-expanded="false"
-                                   class="nav-link dropdown-toggle {% if request.endpoint in sub_endpoints %}active{% endif %} mx-1 btn-border">
-                                    {{ page[1] }}
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    {% for sub_func, sub_name in page[2] %}
-                                        <li>
-                                            <a class="dropdown-item {% if request.endpoint == sub_func %}active{% endif %}"
-                                               href="{{ url_for(sub_func) }}">{{ sub_name }}</a>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            </li>
+                            {% if 'integral_symposium' in sub_endpoints or 'stem_starts_here' in sub_endpoints %}
+                                {% for sub_func, sub_name in page[2] %}
+                                    <li class="nav-item">
+                                        <a href="{{ url_for(sub_func) }}"
+                                           class="nav-link {% if request.endpoint == sub_func %}active{% endif %} mx-1 btn-border">{{ sub_name }}</a>
+                                    </li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="nav-item dropdown">
+                                    <a href="#"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false"
+                                       class="nav-link dropdown-toggle {% if request.endpoint in sub_endpoints %}active{% endif %} mx-1 btn-border">
+                                        {{ page[1] }}
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        {% for sub_func, sub_name in page[2] %}
+                                            <li>
+                                                <a class="dropdown-item {% if request.endpoint == sub_func %}active{% endif %}"
+                                                   href="{{ url_for(sub_func) }}">{{ sub_name }}</a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% endif %}
                         {% else %}
                             {% set func, name = page %}
                             <li class="nav-item">
