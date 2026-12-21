@@ -10,6 +10,28 @@
             background: linear-gradient(180deg, #ffffff 0%, #faf3f6 45%, #f3e4eb 100%);
         }
 
+        /* Quick-Glance Info Pills */
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6B123A;
+            background-color: #ffffff;
+            border: 1px solid rgba(107, 18, 58, 0.2);
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .info-pill:hover {
+            transform: translateY(-2px);
+            background-color: #6B123A;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
+        }
+
         /* Hero Entrance Animations */
         @keyframes ic-hero-fade-up {
             from {
@@ -175,14 +197,16 @@
             <div class="col-xxl-8 ic-scroll-reveal">
                 <div class="row flex-lg-row-reverse align-items-center g-5 pt-3">
                     <div class="col-lg-7 ic-scroll-right">
-                        <h1 class="display-5 fw-bold lh-1 mb-3 magenta">About Integral Connect (IC) Social</h1>
+                        <h1 class="display-5 fw-bold lh-1 mb-3 magenta">About Integral Connect Social</h1>
+
+                        <!-- Quick-Glance Pills -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="info-pill">Social Networking</span>
+                            <span class="info-pill">Student-led Initiatives</span>
+                        </div>
 
                         <p class="lead mb-0" style="color: #1a1a1a;">
-                            This social series is designed to foster a safe and inclusive networking environment for
-                            students from underrepresented groups as they build connections through various group
-                            activities, such as crafting sessions and holiday celebrations. It also offers meaningful
-                            leadership opportunities for students involved in using AI tools to organize and facilitate
-                            the events.
+                            This student-led social series fosters a safe, inclusive networking environment for students from underrepresented groups as they build connections through group activities such as crafting sessions and holiday celebrations.
                         </p>
                     </div>
                     <div class="col-10 col-sm-8 col-lg-5 mx-auto ic-scroll-left">
@@ -204,7 +228,7 @@
                     <div class="col-md-4 ic-scroll-left">
                         <div class="placeholder-img-wrap shadow-sm">
                             <img src="static/Isabela_Souza_Cefrin_da_Silva.jpg"
-                                 alt="Isabela Souza Cefrin da Silva, IC-lead"
+                                 alt="Isabela Souza Cefrin da Silva, Integral Connect Co-lead"
                                  class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
@@ -217,7 +241,7 @@
                                 in confidence, develop leadership skills, and contribute to a stronger community of women in
                                 mathematics."
                             </p>
-                            <p class="mb-0 fw-bold magenta">— Isabela, IC-lead</p>
+                            <p class="mb-0 fw-bold magenta">— Isabela, Integral Connect Co-lead</p>
                         </div>
                     </div>
                 </div>

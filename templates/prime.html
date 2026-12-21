@@ -24,6 +24,28 @@
             border-radius: 999px;
         }
 
+        /* Quick-Glance Info Pills */
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6B123A;
+            background-color: #ffffff;
+            border: 1px solid rgba(107, 18, 58, 0.2);
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .info-pill:hover {
+            transform: translateY(-2px);
+            background-color: #6B123A;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
+        }
+
         /* 1. Hero Entrance Animations */
         @keyframes hero-fade-up {
             from {
@@ -169,8 +191,16 @@
             <div class="col-xxl-8 scroll-reveal">
                 <span class="eyebrow-badge mb-3">Research &amp; Mentorship</span>
                 <h1 class="display-5 fw-bold lh-1 mb-3 magenta">About PRIME</h1>
+
+                <!-- Quick-Glance Pills -->
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="info-pill">Undergraduates</span>
+                    <span class="info-pill">Graduates</span>
+                    <span class="info-pill">AI-assisted Research</span>
+                </div>
+
                 <p class="lead" style="color: #1a1a1a;">
-                    PRIME pairs undergraduates with graduate mentors for student-led, AI-assisted research—giving
+                    PRIME pairs undergraduate mentees with graduate mentors for student-led, AI-assisted research, giving
                     mentees hands-on experience, mentors valuable supervision practice, and everyone space to
                     explore effective AI integration.
                 </p>
@@ -197,7 +227,7 @@
                         <div class="testimonial-card p-4 rounded-3 shadow-sm">
                             <p class="lead mb-2" style="color: #1a1a1a;">"Participating in this program has been transformative,
                                 motivating me to apply for graduate school despite not initially planning to do so."</p>
-                            <p class="mb-0 fw-bold magenta">— Vani, mentee</p>
+                            <p class="mb-0 fw-bold magenta">— Vani, undergraduate mentee</p>
                         </div>
                     </div>
                 </div>
@@ -217,7 +247,7 @@
                                 graduate
                                 school: to one day get to be a faculty member and work on math projects that I love with students as
                                 hardworking and curious as my mentees."</p>
-                            <p class="mb-0 fw-bold magenta">— Cece, mentor</p>
+                            <p class="mb-0 fw-bold magenta">— Cece, graduate mentor</p>
                         </div>
                     </div>
                 </div>

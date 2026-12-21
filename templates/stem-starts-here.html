@@ -34,6 +34,28 @@
             z-index: 1;
         }
 
+        /* Quick-Glance Info Pills */
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6B123A;
+            background-color: #ffffff;
+            border: 1px solid rgba(107, 18, 58, 0.2);
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .info-pill:hover {
+            transform: translateY(-2px);
+            background-color: #6B123A;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
+        }
+
         /* Hero Entrance Animations */
         @keyframes stem-hero-fade-up {
             from {
@@ -161,8 +183,15 @@
                 <div class="row flex-lg-row-reverse align-items-center g-4 g-lg-5 pt-1">
                     <div class="col-lg-7 stem-scroll-right">
                         <h2 class="display-6 fw-bold lh-1 mb-3 magenta">Honoured to Join STEM Starts Here</h2>
+
+                        <!-- Quick-Glance Pills -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="info-pill">Community Outreach</span>
+                            <span class="info-pill">Hands-on STEM Discovery</span>
+                        </div>
+
                         <p class="lead mb-3" style="color: #1a1a1a; line-height: 1.8;">
-                            We were honoured to be invited by the City of Waterloo Museum to take part in STEM Starts Here, hosted alongside Conestoga Mall and the Iron Willed: Women in STEM exhibition. Being part of this free, family-friendly showcase allowed our team to celebrate Waterloo Region innovators and welcome kids and families into hands-on STEM discovery.
+                            We were honoured to be invited by the City of Waterloo Museum to take part in the 2026 STEM Starts Here, hosted at the Conestoga Mall on October 17, 2026, in Waterloo.
                         </p>
                     </div>
                     <div class="col-10 col-sm-8 col-lg-5 mx-auto stem-scroll-left">

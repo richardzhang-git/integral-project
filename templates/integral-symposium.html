@@ -24,6 +24,28 @@
             border-radius: 999px;
         }
 
+        /* Quick-Glance Info Pills */
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6B123A;
+            background-color: #ffffff;
+            border: 1px solid rgba(107, 18, 58, 0.2);
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .info-pill:hover {
+            transform: translateY(-2px);
+            background-color: #6B123A;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
+        }
+
         /* 1. Hero Entrance Animations (matching PRIME) */
         @keyframes hero-fade-up {
             from {
@@ -111,30 +133,7 @@
             box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14);
         }
 
-        /* 4. Quick-Glance Info Pills */
-        .info-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.4rem 0.85rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #6B123A;
-            background-color: #ffffff;
-            border: 1px solid rgba(107, 18, 58, 0.2);
-            border-radius: 999px;
-            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-        }
-
-        .info-pill:hover {
-            transform: translateY(-2px);
-            background-color: #6B123A;
-            color: #ffffff;
-            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
-        }
-
-        /* 5. Staggered "What's Happening" Mini Cards */
+        /* 4. Staggered "What's Happening" Mini Cards */
         .feature-card {
             background-color: #ffffff;
             border-top: 4px solid #6B123A;
@@ -162,7 +161,7 @@
             margin-bottom: 0.75rem;
         }
 
-        /* 6. Testimonial Card & Side Image Hover Lift */
+        /* 5. Testimonial Card & Side Image Hover Lift */
         .nyc-testimonial-card {
             background-color: #ffffff;
             border-left: 5px solid #6B123A;
@@ -206,7 +205,7 @@
             transform: scale(1.04);
         }
 
-        /* 7. Gallery Cards: Subtle Lift, Image Zoom & Caption Reveal */
+        /* 6. Gallery Cards: Subtle Lift, Image Zoom & Caption Reveal */
         .nyc-gallery-card {
             position: relative;
             overflow: hidden;
@@ -293,7 +292,7 @@
 </header>
 
 <div class="row mx-0 nyc-content">
-    <!-- Main Intro Section (Bite-Sized) -->
+    <!-- Main Intro Section -->
     <div class="container px-4 pt-5 pb-3">
         <div class="row justify-content-center">
             <div class="col-xxl-8 scroll-reveal">
@@ -316,14 +315,13 @@
 
                         <!-- Quick-Glance Pills -->
                         <div class="d-flex flex-wrap gap-2 mb-3">
-                            <span class="info-pill">Nov 7, 2026</span>
-                            <span class="info-pill">9 am – 4 pm</span>
-                            <span class="info-pill">University of Waterloo</span>
-                            <span class="info-pill">STEM Students</span>
+                            <span class="info-pill">Career Paths</span>
+                            <span class="info-pill">Academic</span>
+                            <span class="info-pill">Industry</span>
                         </div>
 
                         <p class="lead mb-4" style="color: #1a1a1a;">
-                            Built for undergraduate and graduate students in STEM fields looking to explore their next steps in academia and industry.
+                            The 2026 NYC conference took place at the U. of Waterloo on November 7, 2027. In partnership with the U. of Waterloo Women in Math Committee, the conference helped STEM students explore academic and industry career paths.
                         </p>
 
                         <a href="https://sites.google.com/view/nyc-conference"
@@ -348,21 +346,21 @@
                         <div class="feature-card">
                             <span class="feature-step">01</span>
                             <h3 class="h5 fw-bold magenta mb-2">Keynote Speaker</h3>
-                            <p class="mb-0" style="color: #1a1a1a;">Hear firsthand insights to inspire your future career path.</p>
+                            <p class="lead mb-0" style="color: #1a1a1a;">Hear firsthand insights to inspire your future career path.</p>
                         </div>
                     </div>
                     <div class="col">
                         <div class="feature-card">
                             <span class="feature-step">02</span>
                             <h3 class="h5 fw-bold magenta mb-2">AI Panels</h3>
-                            <p class="mb-0" style="color: #1a1a1a;">Discussions focused on practical AI skills, research, and applications.</p>
+                            <p class="lead mb-0" style="color: #1a1a1a;">Discussions focused on practical AI skills, research, and applications.</p>
                         </div>
                     </div>
                     <div class="col">
                         <div class="feature-card">
                             <span class="feature-step">03</span>
                             <h3 class="h5 fw-bold magenta mb-2">Career Development</h3>
-                            <p class="mb-0" style="color: #1a1a1a;">Sessions spanning pathways and opportunities across academia and industry.</p>
+                            <p class="lead mb-0" style="color: #1a1a1a;">Sessions spanning pathways and opportunities across academia and industry.</p>
                         </div>
                     </div>
                 </div>
@@ -386,7 +384,7 @@
                             <p class="lead testimonial mb-2" style="color: #1a1a1a;">"NYC gave me the realisation that I am not limited by the constraints of
                                 academia and industry, and can forge my own path. The conference felt like a celebration of the amazing panelists
                                 and filled me with hope for my own future."</p>
-                            <p class="mb-0 fw-bold magenta">— Soumya, 2026 NYC Committee Member</p>
+                            <p class="lead mb-0 fw-bold magenta">— Soumya, 2026 NYC Committee Member</p>
                         </div>
                     </div>
                 </div>
