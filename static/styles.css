@@ -681,7 +681,7 @@ body {
     right: -6%;
     background: radial-gradient(
         circle,
-        rgba(107, 32, 75, 0.76) 0%,
+        rgba(107, 32, 75, 0.6) 0%,
         rgba(155, 145, 196, 0.5) 46%,
         rgba(215, 214, 230, 0) 74%
     );
@@ -692,31 +692,47 @@ body {
 .glow-orb-5 {
     width: 440px;
     height: 440px;
-    top: 68%;
+    top: 60%;
     left: -4%;
     background: radial-gradient(
         circle,
-        rgba(128, 114, 178, 0.78) 0%,
+        rgba(128, 114, 178, 0.6) 0%,
         rgba(107, 32, 75, 0.32) 48%,
         rgba(215, 214, 230, 0) 74%
     );
-    transform: translateY(calc((1 - var(--orb-progress)) * 115px))
+    transform: translateY(calc((1 - var(--orb-progress)) * 90px))
                scale(calc(0.92 + var(--orb-progress) * 0.15));
 }
 
 .glow-orb-6 {
-    width: 650px;
-    height: 650px;
-    top: 76%;
-    right: 22%;
+    width: 520px;
+    height: 520px;
+    top: 67%;
+    right: 30%;
     background: radial-gradient(
         circle,
-        rgba(132, 46, 95, 0.86) 0%,
-        rgba(107, 32, 75, 0.48) 44%,
+        rgba(132, 46, 95, 0.82) 0%,
+        rgba(107, 32, 75, 0.42) 44%,
         rgba(107, 32, 75, 0) 72%
     );
-    transform: translateY(calc((1 - var(--orb-progress)) * 120px))
-               scale(calc(0.9 + var(--orb-progress) * 0.18));
+    transform: translateY(calc((1 - var(--orb-progress)) * 95px))
+               scale(calc(0.92 + var(--orb-progress) * 0.16));
+}
+
+#traitBanner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 180px;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        var(--theme-lavender) 100%
+    );
 }
 
 /* Sticky Container & 4-Card Trait Stack */
@@ -1022,7 +1038,16 @@ body {
 }
 
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="footer"] {
-    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-footer));
+    height: 220px !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-block: 0;
+    background: linear-gradient(
+        to bottom,
+        var(--theme-lavender) 0%,
+        color-mix(in srgb, var(--theme-lavender) 55%, var(--theme-footer)) 55%,
+        var(--theme-footer) 100%
+    );
 }
 
 .top-spacer {
