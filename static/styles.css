@@ -192,28 +192,20 @@ body {
     transition: transform 0.45s ease;
 }
 
-.nyc-gallery-card:hover .nyc-gallery-box {
-    transform: scale(1.06);
-}
-
 .nyc-gallery-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: static;
     padding: 0.75rem 1rem;
-    background: rgba(107, 18, 58, 0.9);
+    background: #6B123A;
     color: #ffffff;
     font-size: 0.9rem;
     text-align: center;
-    opacity: 0;
-    transform: translateY(100%);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 1;
+    transform: none;
+    transition: none;
 }
 
-.nyc-gallery-card:hover .nyc-gallery-caption {
-    opacity: 1;
-    transform: translateY(0);
+.nyc-gallery-card:hover .nyc-gallery-box {
+    transform: none;
 }
 
 /* Hero & Scroll-Driven Animations */
@@ -1175,7 +1167,7 @@ body {
 
 /* Lavender tint -> Regular / Light */
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="light"] {
-    height: 160px !important;
+    height: 100px !important;
     background: linear-gradient(
         to bottom,
         #D7D7E6 0%,
@@ -1292,4 +1284,63 @@ body {
     .sticky-feature-img {
         height: 240px;
     }
+}
+
+.avatar-circle {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    object-position: 50% 50%; /* Default center */
+}
+
+/* Optional wrapper version for clean clipping/zoom */
+.avatar-circle-wrap {
+    width: 250px;
+    height: 250px;
+}
+
+.avatar-circle-wrap > img {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+/* Fine-tune any custom X and Y percentage */
+.avatar-circle-wrap > img.crop-isabela {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.1);
+    transform-origin: 0% 35%;
+}
+
+.avatar-circle-wrap > img.crop-vani {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.2);
+    transform-origin: 80% 35%;
+}
+
+.avatar-circle-wrap > img.crop-soumya {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.25);
+    transform-origin: 55% 35%;
+}
+
+.nyc-gallery-box.crop-trim-top {
+    object-position: 50% 100%; /* Anchor bottom -> trims more from the top */
+}
+
+.nyc-gallery-box.crop-trim-bottom {
+    object-position: 50% 0%;   /* Anchor top -> trims more from the bottom */
+}
+
+.nyc-gallery-box.crop-trim-center {
+    object-position: 50% 50%;  /* Balanced top/bottom trim */
 }
