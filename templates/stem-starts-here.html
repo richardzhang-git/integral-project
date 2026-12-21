@@ -34,6 +34,28 @@
             z-index: 1;
         }
 
+        /* Quick-Glance Info Pills */
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6B123A;
+            background-color: #ffffff;
+            border: 1px solid rgba(107, 18, 58, 0.2);
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(107, 18, 58, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .info-pill:hover {
+            transform: translateY(-2px);
+            background-color: #6B123A;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(107, 18, 58, 0.18);
+        }
+
         /* Hero Entrance Animations */
         @keyframes stem-hero-fade-up {
             from {
@@ -106,37 +128,6 @@
             animation-range: entry 0% cover 20%;
         }
 
-        /* Info Cards */
-        .stem-card {
-            background-color: #ffffff;
-            border-top: 4px solid #6B123A;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            height: 100%;
-            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .stem-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0.75rem 1.4rem rgba(107, 18, 58, 0.12);
-        }
-
-        /* Highlight / Detail Card */
-        .stem-accent-card {
-            background-color: #ffffff;
-            border-left: 5px solid #6B123A;
-            border-radius: 0.75rem;
-            padding: 1.25rem 1.5rem;
-            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .stem-accent-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 0.75rem 1.4rem rgba(107, 18, 58, 0.12);
-        }
-
         /* Placeholder Image Frame */
         .placeholder-img-wrap {
             overflow: hidden;
@@ -179,25 +170,28 @@
     <div class="container">
         <h1 class="display-1 fw-bold stem-hero-animate">STEM Starts Here</h1>
         <p class="lead stem-hero-animate-delay fw-normal">
-            <strong class="fw-bold">C</strong>elebrating <strong class="fw-bold">W</strong>aterloo <strong class="fw-bold">R</strong>egion <strong class="fw-bold">I</strong>nnovators
+            Celebrating Waterloo Region Innovators
         </p>
     </div>
 </header>
 
 <main class="stem-content">
-    <!-- Section 1: About + Photo 1 (Left) -->
-    <div class="container px-4 pt-5 pb-4">
+    <!-- Section 1: About + Photo 1 -->
+    <div class="container px-4 pt-5 pb-3">
         <div class="row justify-content-center">
             <div class="col-xxl-8 stem-scroll-reveal">
-                <div class="row flex-lg-row-reverse align-items-center g-5 pt-2">
+                <div class="row flex-lg-row-reverse align-items-center g-4 g-lg-5 pt-1">
                     <div class="col-lg-7 stem-scroll-right">
                         <h2 class="display-6 fw-bold lh-1 mb-3 magenta">Honoured to Join STEM Starts Here</h2>
-                        <p class="lead mb-0" style="color: #1a1a1a; line-height: 1.65;">
-                            We at INTEGRAL were deeply honoured to be invited by the City of Waterloo to take
-                            part in <strong>STEM Starts Here</strong>, hosted alongside Conestoga Mall and the
-                            <em>Iron Willed: Women in STEM</em> exhibition. Being part of this free,
-                            family-friendly showcase allowed our team to celebrate Waterloo Region innovators and
-                            welcome kids and families into hands-on STEM discovery.
+
+                        <!-- Quick-Glance Pills -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="info-pill">Community Outreach</span>
+                            <span class="info-pill">Hands-on STEM Discovery</span>
+                        </div>
+
+                        <p class="lead mb-3" style="color: #1a1a1a; line-height: 1.8;">
+                            We were honoured to be invited by the City of Waterloo Museum to take part in the 2026 STEM Starts Here, hosted at the Conestoga Mall on October 17, 2026, in Waterloo.
                         </p>
                     </div>
                     <div class="col-10 col-sm-8 col-lg-5 mx-auto stem-scroll-left">
@@ -212,92 +206,19 @@
         </div>
     </div>
 
-    <!-- Event Details Cards -->
-    <div class="container px-4 py-4">
+    <!-- Remaining Event Photos -->
+    <div class="container px-4 pt-2 pb-5">
         <div class="row justify-content-center">
             <div class="col-xxl-8 stem-scroll-reveal">
-                <h2 class="fw-bold mb-4 magenta text-center">Where We Joined In</h2>
                 <div class="row g-4">
-                    <div class="col-md-4">
-                        <div class="stem-card">
-                            <h5 class="fw-bold magenta mb-2">Date</h5>
-                            <p class="mb-0" style="color: #1a1a1a;">
-                                Saturday, October 17, 2026
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="stem-card">
-                            <h5 class="fw-bold magenta mb-2">Public Time</h5>
-                            <p class="mb-0" style="color: #1a1a1a;">
-                                10:00 a.m. – 2:00 p.m.<br>
-                                <span class="text-muted small">(Drop-in format)</span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="stem-card">
-                            <h5 class="fw-bold magenta mb-2">Location</h5>
-                            <p class="mb-0" style="color: #1a1a1a;">
-                                Conestoga Mall<br>
-                                Winners Court
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section 2: How Organizations Participate + Photo 2 (Right) -->
-    <div class="container px-4 py-4">
-        <div class="row justify-content-center">
-            <div class="col-xxl-8">
-                <div class="row align-items-center g-4">
-                    <div class="col-md-7 stem-scroll-left">
-                        <div class="stem-accent-card">
-                            <h4 class="fw-bold magenta mb-2">Sharing Hands-On STEM with Our Community</h4>
-                            <p class="lead mb-2" style="color: #1a1a1a;">
-                                Through the City of Waterloo's invitation, local groups hosted interactive booths
-                                featuring hands-on activities for kids and families—from science experiments and
-                                coding challenges to engineering activities, robotics demos, and maker projects.
-                            </p>
-                            <p class="mb-0" style="color: #1a1a1a;">
-                                We are grateful to the City of Waterloo for providing the space, tables, and
-                                chairs so our team could focus on bringing interactive activities, materials, and
-                                our enthusiasm for STEM to visitors.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-md-5 stem-scroll-right">
+                    <div class="col-md-6">
                         <div class="placeholder-img-wrap shadow-sm">
                             <img src="/static/IMG_6593.jpg"
                                  alt="Hands-on STEM activity with INTEGRAL at STEM Starts Here"
                                  class="img-fluid w-100 placeholder-img p-0">
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section 3: Community Impact + Photo 3 (Left) -->
-    <div class="container px-4 pt-4 pb-5">
-        <div class="row justify-content-center">
-            <div class="col-xxl-8">
-                <div class="row flex-md-row-reverse align-items-center g-4">
-                    <div class="col-md-7 stem-scroll-right">
-                        <div class="stem-accent-card">
-                            <h4 class="fw-bold magenta mb-2">What This Partnership Meant to Us</h4>
-                            <ul class="mb-0 lead" style="color: #1a1a1a;">
-                                <li>Helping spark curiosity in future innovators and STEM leaders</li>
-                                <li>Sharing INTEGRAL's mission and work with local visitors</li>
-                                <li>Connecting directly with families across Waterloo Region</li>
-                                <li>Celebrating local people shaping the future through STEM alongside the City of Waterloo</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-md-5 stem-scroll-left">
+                    <div class="col-md-6">
                         <div class="placeholder-img-wrap shadow-sm">
                             <img src="/static/IMG_6528.jpg"
                                  alt="Families and community members connecting with INTEGRAL at STEM Starts Here"
