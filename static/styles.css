@@ -878,3 +878,141 @@ body {
         margin-bottom: 0.5rem;
     }
 }
+
+#traitBanner {
+    position: relative;
+}
+
+#traitBanner .sticky-top {
+    z-index: 2;
+}
+
+.trait-glow-layer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    margin-bottom: -100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    --glow-progress: 0;
+}
+
+.trait-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: calc(var(--glow-progress) * 0.85);
+    transition: opacity 0.2s ease-out, transform 0.25s ease-out;
+    will-change: opacity, transform;
+}
+
+.glow-orb-1 {
+    width: 560px;
+    height: 560px;
+    top: 12%;
+    right: -6%;
+    background: radial-gradient(
+        circle,
+        rgba(107, 32, 75, 0.78) 0%,
+        rgba(107, 32, 75, 0.36) 45%,
+        rgba(107, 32, 75, 0) 72%
+    );
+    transform: translateY(calc((1 - var(--glow-progress)) * 140px))
+               scale(calc(0.9 + var(--glow-progress) * 0.2));
+}
+
+/* Deeper berry/rose glow — rises from lower-left */
+.glow-orb-2 {
+    width: 540px;
+    height: 540px;
+    bottom: -18%;
+    left: -6%;
+    background: radial-gradient(
+        circle,
+        rgba(132, 46, 95, 0.72) 0%,
+        rgba(107, 32, 75, 0.32) 48%,
+        rgba(107, 32, 75, 0) 74%
+    );
+    transform: translateY(calc((1 - var(--glow-progress)) * 170px))
+               scale(calc(0.88 + var(--glow-progress) * 0.22));
+}
+
+/* Center-right lavender-plum accent glow */
+.glow-orb-3 {
+    width: 460px;
+    height: 460px;
+    top: 34%;
+    right: 22%;
+    background: radial-gradient(
+        circle,
+        rgba(138, 128, 184, 0.65) 0%,
+        rgba(107, 32, 75, 0.24) 50%,
+        rgba(215, 214, 230, 0) 75%
+    );
+    transform: translateY(calc((1 - var(--glow-progress)) * 120px))
+               scale(calc(0.85 + var(--glow-progress) * 0.25));
+}
+
+/* Lower-right soft plum-lavender lift */
+.glow-orb-4 {
+    width: 490px;
+    height: 490px;
+    bottom: -22%;
+    right: 6%;
+    background: radial-gradient(
+        circle,
+        rgba(107, 32, 75, 0.62) 0%,
+        rgba(155, 145, 196, 0.34) 45%,
+        rgba(215, 214, 230, 0) 74%
+    );
+    transform: translateY(calc((1 - var(--glow-progress)) * 190px))
+               scale(calc(0.86 + var(--glow-progress) * 0.2));
+}
+.trait-stack-viewport {
+    position: relative;
+    overflow: visible;
+    padding: 12px 0;
+}
+
+.trait-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* Forces all 4 cards to the exact same width */
+    gap: 1rem;
+    transform: translateY(var(--stack-shift, 0px));
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+
+.trait-stack-card {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    opacity: 0.42;
+    transform: scale(0.96);
+    filter: blur(0.4px);
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        filter 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    transform-origin: center center;
+}
+
+.trait-stack-card.is-active {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: blur(0);
+    box-shadow: 0 18px 40px rgba(107, 32, 75, 0.14);
+    border-color: rgba(107, 32, 75, 0.28);
+}
+
+.trait-stack-card.is-neighbor {
+    opacity: 0.72;
+    transform: scale(0.985);
+    filter: blur(0);
+}

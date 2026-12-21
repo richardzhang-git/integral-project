@@ -1,33 +1,6 @@
 (() => {
     "use strict";
 
-    const TRAITS = [
-        {
-            badge: "01 / 04",
-            title: "Leverage AI Tools",
-            desc: "Use responsible AI tools to support academic excellence and student-led projects.",
-            icon: "static/ai-tools.svg"
-        },
-        {
-            badge: "02 / 04",
-            title: "Expand Network",
-            desc: "Connect with peers, mentors, and professionals.",
-            icon: "static/expand-network.svg"
-        },
-        {
-            badge: "03 / 04",
-            title: "Build Communities",
-            desc: "Strengthen the university community through belonging.",
-            icon: "static/community-building.svg"
-        },
-        {
-            badge: "04 / 04",
-            title: "Advance Research",
-            desc: "Drive academic excellence with ethical innovation.",
-            icon: "static/research.svg"
-        }
-    ];
-
     const THEME_RGB = {
         light: [235, 234, 232],       // #EBEAE8
         lavender: [215, 214, 230],    // #D7D6E6
@@ -37,14 +10,11 @@
     const traitBanner = document.getElementById("traitBanner");
     const traitThemeBg = document.getElementById("traitThemeBg");
     const traitFadeMask = document.getElementById("traitFadeMask");
-    const singleTraitCard = document.getElementById("singleTraitCard");
-    const traitBadge = document.getElementById("traitBadge");
-    const traitTitle = document.getElementById("traitTitle");
-    const traitDesc = document.getElementById("traitDesc");
-    const traitIcon = document.getElementById("traitIcon");
+    const traitGlowLayer = document.getElementById("traitGlowLayer");
+    const traitStack = document.getElementById("traitStack");
+    const traitCards = Array.from(document.querySelectorAll(".trait-stack-card"));
 
     let activeTraitIndex = -1;
-    let swapTimeoutId = null;
     let rafId = null;
 
     function clamp01(value) {
@@ -63,58 +33,16 @@
         ];
     }
 
-    function renderTraitContent(index) {
-        const trait = TRAITS[index];
-        if (!trait) return;
-
-        if (traitBadge) traitBadge.textContent = trait.badge;
-        if (traitTitle) traitTitle.textContent = trait.title;
-        if (traitDesc) traitDesc.textContent = trait.desc;
-        if (traitIcon) {
-            traitIcon.src = trait.icon;
-            traitIcon.alt = `${trait.title} icon`;
-        }
-    }
-
-    function setTraitIndex(nextIndex, direction = "down") {
-        const boundedIndex = Math.max(0, Math.min(TRAITS.length - 1, nextIndex));
+    function setActiveTrait(index) {
+        const boundedIndex = Math.max(0, Math.min(traitCards.length - 1, index));
         if (boundedIndex === activeTraitIndex) return;
-
-        const prevIndex = activeTraitIndex;
         activeTraitIndex = boundedIndex;
 
-        if (!singleTraitCard || prevIndex === -1) {
-            renderTraitContent(boundedIndex);
-            return;
-        }
-
-        if (swapTimeoutId) {
-            window.clearTimeout(swapTimeoutId);
-            swapTimeoutId = null;
-        }
-
-        const outClass = direction === "up" ? "slide-out-down" : "slide-out-up";
-        const inClass = direction === "up" ? "slide-in-from-top" : "slide-in-from-bottom";
-
-        singleTraitCard.classList.remove(
-            "slide-out-up",
-            "slide-out-down",
-            "slide-in-from-top",
-            "slide-in-from-bottom"
-        );
-        singleTraitCard.classList.add(outClass);
-
-        swapTimeoutId = window.setTimeout(() => {
-            renderTraitContent(boundedIndex);
-            singleTraitCard.classList.remove(outClass);
-            singleTraitCard.classList.add(inClass);
-
-            // Force reflow before settling into resting state
-            void singleTraitCard.offsetWidth;
-
-            singleTraitCard.classList.remove(inClass);
-            swapTimeoutId = null;
-        }, 120);
+        traitCards.forEach((card, i) => {
+            const distance = Math.abs(i - boundedIndex);
+            card.classList.toggle("is-active", distance === 0);
+            card.classList.toggle("is-neighbor", distance === 1);
+        });
     }
 
     function updateTraitThemeBlend() {
@@ -124,7 +52,7 @@
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         const scrollableDistance = Math.max(1, rect.height - viewportHeight);
 
-        // Progress from 0 as top of #traitBanner reaches top of viewport to 1 at bottom of sticky range
+        // Progress from 0 at top of #traitBanner to 1 at bottom of sticky range
         const progress = clamp01(-rect.top / scrollableDistance);
 
         // Blend from light (#EBEAE8) across first 25% of scroll into lavender-tint (#D7D6E6)
@@ -140,14 +68,23 @@
             traitFadeMask.style.setProperty("--banner-bg", bgCss);
             traitFadeMask.style.setProperty("--fade-mid", fadeMidCss);
         }
+        if (traitGlowLayer) {
+            const glowProgress = clamp01(progress / 0.85);
+            traitGlowLayer.style.setProperty("--glow-progress", glowProgress.toFixed(3));
+        }
+        if (traitStack) {
+            // Gently drift the 4-card stack slightly upward as user scrolls (from +28px to -44px)
+            const shiftY = lerp(28, -44, progress);
+            traitStack.style.setProperty("--stack-shift", `${shiftY.toFixed(1)}px`);
+        }
 
-        // Map scroll progress into 4 trait slides
-        const traitIndex = Math.min(
-            TRAITS.length - 1,
-            Math.floor(progress * TRAITS.length)
-        );
-        const direction = traitIndex < activeTraitIndex ? "up" : "down";
-        setTraitIndex(traitIndex, direction);
+        if (traitCards.length) {
+            const traitIndex = Math.min(
+                traitCards.length - 1,
+                Math.floor(progress * traitCards.length)
+            );
+            setActiveTrait(traitIndex);
+        }
     }
 
     function lockVisibleScrollElements() {
@@ -175,8 +112,7 @@
     }
 
     function init() {
-        renderTraitContent(0);
-        activeTraitIndex = 0;
+        setActiveTrait(0);
         updateTraitThemeBlend();
         lockVisibleScrollElements();
 
