@@ -9,7 +9,7 @@
 
     /* Exact Theme Background Colors */
     --theme-light: #EBEAE8;
-    --theme-lavender: #D7D6E6;
+    --theme-lavender: #D7D7E6;
     --theme-plum: #542742;
     --theme-footer: #F8F9FB;
 
@@ -113,6 +113,99 @@ body {
 .table .borderless-row > th {
     border-top: 0 !important;
     border-bottom: 0 !important;
+}
+
+/* Shared Framed Image & Caption Styles (NYC Reference Style) */
+.placeholder-img-wrap {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.placeholder-img-wrap:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.25rem rgba(107, 18, 58, 0.14);
+}
+
+.placeholder-img {
+    display: block;
+    width: 100%;
+    height: 380px; /* Increased height for larger impact banner images */
+    object-fit: cover;
+    object-position: center;
+    background-color: #e9ecef;
+    color: #343a40;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    transition: transform 0.4s ease;
+}
+
+.placeholder-img-wrap:hover .placeholder-img {
+    transform: scale(1.04);
+}
+
+.banner-media-stack {
+    position: relative;
+    width: 100%;
+    padding-bottom: 3rem;
+}
+
+.banner-media-stack .stat-glass-box {
+    position: absolute;
+    bottom: 0;
+    z-index: 5;
+    width: 85%;
+    max-width: 320px;
+}
+
+.banner-media-stack.overlap-right .stat-glass-box {
+    right: -1.5rem;
+}
+
+.banner-media-stack.overlap-left .stat-glass-box {
+    left: -1.5rem;
+}
+
+.nyc-gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #e9ecef;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nyc-gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.75rem 1.5rem rgba(107, 18, 58, 0.14);
+}
+
+.nyc-gallery-box {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    color: #343a40;
+    font-weight: 500;
+    transition: transform 0.45s ease;
+}
+
+.nyc-gallery-caption {
+    position: static;
+    padding: 0.75rem 1rem;
+    background: #6B123A;
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.nyc-gallery-card:hover .nyc-gallery-box {
+    transform: none;
 }
 
 /* Hero & Scroll-Driven Animations */
@@ -375,6 +468,61 @@ body {
         );
 }
 
+/* Soften bottom edge of Banner 1 into transition spacer */
+.impact-banner[data-banner-theme="lavender-tint"] .banner-fade-mask {
+    background:
+        linear-gradient(
+            180deg,
+            var(--banner-bg) 0%,
+            transparent 20%,
+            transparent 72%,
+            var(--banner-bg) 100%
+        ),
+        linear-gradient(
+            270deg,
+            var(--banner-bg) 0%,
+            var(--banner-bg) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+}
+
+/* Clean seam between #pillars (light) and #traitBanner (light) */
+#pillars .banner-fade-mask {
+    background:
+        linear-gradient(
+            180deg,
+            var(--theme-light) 0%,
+            transparent 22%,
+            transparent 72%,
+            var(--theme-light) 100%
+        ),
+        linear-gradient(
+            90deg,
+            var(--theme-light) 0%,
+            var(--theme-light) 35%,
+            var(--fade-mid) 65%,
+            transparent 100%
+        );
+}
+
+#pillars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -65px;
+    height: 130px;
+    z-index: 6;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(235, 234, 232, 0) 0%,
+        rgba(235, 234, 232, 0.85) 45%,
+        rgba(235, 234, 232, 0) 100%
+    );
+}
+
 /* AMBIENT CIRCULAR GLOW */
 .banner-glow {
     position: absolute;
@@ -613,7 +761,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    overflow: clip;
+    overflow: visible;
     pointer-events: none;
     z-index: 4;
     --glow-progress: 0;
@@ -681,7 +829,7 @@ body {
     right: -6%;
     background: radial-gradient(
         circle,
-        rgba(107, 32, 75, 0.76) 0%,
+        rgba(107, 32, 75, 0.6) 0%,
         rgba(155, 145, 196, 0.5) 46%,
         rgba(215, 214, 230, 0) 74%
     );
@@ -692,31 +840,63 @@ body {
 .glow-orb-5 {
     width: 440px;
     height: 440px;
-    top: 68%;
+    top: 60%;
     left: -4%;
     background: radial-gradient(
         circle,
-        rgba(128, 114, 178, 0.78) 0%,
+        rgba(128, 114, 178, 0.6) 0%,
         rgba(107, 32, 75, 0.32) 48%,
         rgba(215, 214, 230, 0) 74%
     );
-    transform: translateY(calc((1 - var(--orb-progress)) * 115px))
+    transform: translateY(calc((1 - var(--orb-progress)) * 90px))
                scale(calc(0.92 + var(--orb-progress) * 0.15));
 }
 
 .glow-orb-6 {
-    width: 650px;
-    height: 650px;
-    top: 76%;
-    right: 22%;
+    width: 520px;
+    height: 520px;
+    top: 67%;
+    right: 30%;
     background: radial-gradient(
         circle,
-        rgba(132, 46, 95, 0.86) 0%,
-        rgba(107, 32, 75, 0.48) 44%,
+        rgba(132, 46, 95, 0.82) 0%,
+        rgba(107, 32, 75, 0.42) 44%,
         rgba(107, 32, 75, 0) 72%
     );
-    transform: translateY(calc((1 - var(--orb-progress)) * 120px))
-               scale(calc(0.9 + var(--orb-progress) * 0.18));
+    transform: translateY(calc((1 - var(--orb-progress)) * 95px))
+               scale(calc(0.92 + var(--orb-progress) * 0.16));
+}
+
+#traitBanner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 110px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(235, 234, 232, 0.85) 0%,
+        rgba(235, 234, 232, 0) 100%
+    );
+}
+
+#traitBanner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 180px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(215, 215, 230, 0) 0%,
+        rgba(215, 215, 230, 0.85) 100%
+    );
 }
 
 /* Sticky Container & 4-Card Trait Stack */
@@ -731,8 +911,8 @@ body {
 }
 
 #traitBanner .stat-glass-box {
-    margin-left: 0;
-    margin-right: auto;
+    margin-left: auto;
+    margin-right: 0;
     padding: 1.35rem 1.5rem;
 }
 
@@ -753,7 +933,7 @@ body {
 }
 
 .trait-stack-card {
-    width: 100%;
+    width: 75%;
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -981,14 +1161,19 @@ body {
     width: 100%;
     pointer-events: none;
     background: transparent;
-    margin-top: -12px;
-    margin-bottom: -12px;
-    padding-block: 12px;
+    margin: 0;
+    padding: 0;
 }
 
 /* Lavender tint -> Regular / Light */
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="light"] {
-    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-light));
+    height: 100px !important;
+    background: linear-gradient(
+        to bottom,
+        #D7D7E6 0%,
+        #E1E0EA 50%,
+        #EBEAE8 100%
+    );
 }
 
 /* Regular / Light -> Lavender tint */
@@ -1022,10 +1207,140 @@ body {
 }
 
 .banner-gradient-spacer[data-from-theme="lavender-tint"][data-to-theme="footer"] {
-    background: linear-gradient(to bottom, var(--theme-lavender), var(--theme-footer));
+    height: 220px !important;
+    background: linear-gradient(
+        to bottom,
+        var(--theme-lavender) 0%,
+        color-mix(in srgb, var(--theme-lavender) 55%, var(--theme-footer)) 55%,
+        var(--theme-footer) 100%
+    );
 }
 
 .top-spacer {
     height: 100px;
     background-color: var(--theme-lavender);
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #6B123A;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    border: 0px !important;
+}
+
+.btn-primary:hover {
+    background-color: #4a0b28;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(107, 18, 58, 0.22);
+}
+
+/* Sticky Left Column Image Styled Like NYC Reference (Clean Rounded Card + Hover Lift/Zoom) */
+.sticky-feature-media {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #e9ecef;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sticky-feature-media:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.25rem rgba(107, 18, 58, 0.14);
+}
+
+.sticky-feature-img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+
+.sticky-feature-media:hover .sticky-feature-img {
+    transform: scale(1.04);
+}
+
+@media (max-width: 991.98px) {
+    .banner-media-stack {
+        padding-bottom: 0;
+    }
+    .banner-media-stack .stat-glass-box {
+        position: static;
+        width: 100%;
+        max-width: none;
+        margin-top: -1.5rem;
+    }
+    .placeholder-img,
+    .sticky-feature-img {
+        height: 240px;
+    }
+}
+
+.avatar-circle {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    object-position: 50% 50%; /* Default center */
+}
+
+/* Optional wrapper version for clean clipping/zoom */
+.avatar-circle-wrap {
+    width: 250px;
+    height: 250px;
+}
+
+.avatar-circle-wrap > img {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+/* Fine-tune any custom X and Y percentage */
+.avatar-circle-wrap > img.crop-isabela {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.1);
+    transform-origin: 0% 35%;
+}
+
+.avatar-circle-wrap > img.crop-vani {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.2);
+    transform-origin: 80% 35%;
+}
+
+.avatar-circle-wrap > img.crop-soumya {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.25);
+    transform-origin: 55% 35%;
+}
+
+.nyc-gallery-box.crop-trim-top {
+    object-position: 50% 100%; /* Anchor bottom -> trims more from the top */
+}
+
+.nyc-gallery-box.crop-trim-bottom {
+    object-position: 50% 0%;   /* Anchor top -> trims more from the bottom */
+}
+
+.nyc-gallery-box.crop-trim-center {
+    object-position: 50% 50%;  /* Balanced top/bottom trim */
 }

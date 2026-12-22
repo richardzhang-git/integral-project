@@ -9,6 +9,7 @@
 
     const traitBanner = document.getElementById("traitBanner");
     const traitThemeBg = document.getElementById("traitThemeBg");
+    const featureMedia = document.querySelector(".sticky-feature-media");
     const traitFadeMask = document.getElementById("traitFadeMask");
     const traitGlowLayer = document.getElementById("traitGlowLayer");
     const glowOrbs = Array.from(document.querySelectorAll(".trait-glow-orb"));
@@ -77,9 +78,13 @@
         const blendedRgb = lerpRgb(THEME_RGB.light, THEME_RGB.lavender, blendT);
         const bgCss = `rgb(${blendedRgb[0]}, ${blendedRgb[1]}, ${blendedRgb[2]})`;
         const fadeMidCss = `rgba(${blendedRgb[0]}, ${blendedRgb[1]}, ${blendedRgb[2]}, 0.72)`;
+        const tintRgbCss = `${blendedRgb[0]}, ${blendedRgb[1]}, ${blendedRgb[2]}`;
 
         if (traitThemeBg) {
             traitThemeBg.style.background = bgCss;
+        }
+        if (featureMedia) {
+            featureMedia.style.setProperty("--feature-tint", tintRgbCss);
         }
         if (traitFadeMask) {
             traitFadeMask.style.setProperty("--banner-bg", bgCss);
