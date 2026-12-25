@@ -1333,6 +1333,24 @@ body {
     transform-origin: 55% 35%;
 }
 
+.avatar-circle-wrap > img.crop-nana {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.3);
+    transform-origin: 65% 55%;
+}
+
+.avatar-circle-wrap > img.crop-khushee {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 5%;
+    transform: scale(1.35);
+    transform-origin: 40% 20%;
+}
+
 .nyc-gallery-box.crop-trim-top {
     object-position: 50% 100%; /* Anchor bottom -> trims more from the top */
 }
